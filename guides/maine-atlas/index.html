@@ -2278,6 +2278,44 @@ body.camp #panel .hero svg.ghost path{fill:light-dark(rgb(29 74 44 / .10),rgb(12
 body.camp #bstat{font-family:var(--f-camp)!important;font-weight:600!important;background:rgb(239 227 196 / .12)!important;box-shadow:inset 0 0 0 1px rgb(239 227 196 / .3)}
 /* dark: the cards stay wool, a darker felt */
 :root[data-theme="dark"] body.camp .chip9:not(.lead),:root[data-theme="dark"] body.camp #panel .hero{color:#efe7d3}
+/* the map key docked in the sidebar (desktop): two lines under the sections, never over the map (owner 2026-11-29)
+   line 1: what the map shows, and "Map layers" at the right (its switches open upward on hover or focus)
+   line 2: the nine steps between their end words */
+body.legdock #side>#legend.legend{position:relative!important;inset:auto!important;transform:none!important;flex:none!important;width:auto!important;max-width:none!important;min-width:0!important;
+  max-height:none!important;height:auto!important;margin:0 12px 10px!important;padding:6px 12px 8px!important;display:flex!important;flex-direction:column!important;gap:3px!important;overflow:visible!important;
+  background:var(--camp-wool)!important;outline:1.25px dashed var(--camp-thread);outline-offset:-5px;border-radius:12px!important;box-shadow:0 1px 3px rgb(0 0 0 / .12)!important;z-index:5!important;cursor:default!important}
+body.legdock #side>#legend .lead,body.legdock #side>#legend .zkey,body.legdock #side>#legend .zfoot,body.legdock #side>#legend .tot2,body.legdock #side>#legend .zends,body.legdock #side>#legend .note{display:none!important}
+body.legdock #side>#legend .ro,body.legdock #side>#legend .lt{padding-right:72px!important;margin:0!important}
+body.legdock #side>#legend .lt,body.legdock #side>#legend .ro .tl2{font-family:var(--f-camp)!important;font-weight:700!important;text-transform:none!important;letter-spacing:0!important;font-size:14px!important;line-height:1.2!important;white-space:normal;display:block}
+body.legdock #side>#legend .zstrip{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:6px;margin:0!important}
+body.legdock #side>#legend .zstrip .zcap{display:contents!important}
+body.legdock #side>#legend .zstrip .zcap span{font-size:12px!important;grid-row:1}
+body.legdock #side>#legend .zstrip .zcap span:first-child{grid-column:1}
+body.legdock #side>#legend .zstrip .zcap span:nth-child(2){display:none}
+body.legdock #side>#legend .zstrip .zcap span:last-child{grid-column:3}
+body.legdock #side>#legend .zstrip .zcells{grid-column:2;grid-row:1}
+body.legdock #side>#legend .zstrip .zcells i{height:20px!important;font-size:12px!important}
+body.legdock #side>#legend .zstrip .zedges{display:none!important}
+body.legdock #side>#legend .lyrkey{position:absolute!important;right:6px;left:auto;bottom:calc(100% - 30px);width:max-content;max-width:260px;display:flex!important;flex-direction:column;gap:0;
+  margin:0!important;padding:4px 8px!important;border:0!important;border-radius:10px}
+body.legdock #side>#legend .lyrkey .eyebrow{order:2;text-align:right;margin:0;cursor:pointer;white-space:nowrap}
+body.legdock #side>#legend .lyrkey .eyebrow{font-size:0!important}
+body.legdock #side>#legend .lyrkey .eyebrow::before{content:"Layers \25B4";font-size:12px;letter-spacing:.12em}
+body.legdock #side>#legend .lyrkey label{display:flex!important;font-size:13px!important;min-height:0!important;height:0;overflow:hidden;opacity:0}
+body.legdock #side>#legend .lyrkey:hover,body.legdock #side>#legend .lyrkey:focus-within{background:var(--camp-wool);box-shadow:0 -8px 18px rgb(0 0 0 / .22),0 0 0 1px var(--camp-thread);z-index:30}
+body.legdock #side>#legend .lyrkey:hover label,body.legdock #side>#legend .lyrkey:focus-within label{height:auto;min-height:28px!important;opacity:1}
+/* the place card's measure line repeats the key's title once the key is docked: a short pane drops it */
+body.legdock #panel.short.chipmode .hero .figl .big-l{display:none!important}
+/* tiles three to a row: the name over the number, no chart */
+.chipgrid.tiles[data-cols="3"] .chip9{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;grid-template-areas:"ce" "cv"!important;align-content:center!important;padding:4px 8px 4px 10px!important}
+.chipgrid.tiles[data-cols="3"] .chip9 .cm{display:none!important}
+.chipgrid.tiles[data-cols="3"] .chip9 .ce{font-size:12.5px!important;letter-spacing:0!important;padding-right:10px!important;white-space:nowrap!important}
+.chipgrid.tiles[data-cols="3"] .chip9>svg{width:12px!important;height:12px!important;top:5px!important;right:5px!important}
+.chipgrid.tiles[data-cols="3"] .chip9 .cv b{font-size:20px!important}
+/* the Land view's terrain key, docked: the ramp and its two ends only */
+body.legdock #side>#legend .sw{display:none!important}
+body.legdock #side>#legend .rampbar{height:10px!important;margin:2px 0 0!important}
+body.legdock #side>#legend .rl{font-size:12px!important;margin:0!important}
 /* camp-layer:end */
 </style>
 <style>/* public copy: desktop-only controls hidden */ #install,#connect,.unlock,.unlockbar,#panel#panel .unlockmini{display:none!important}</style><link rel="stylesheet" href="fonts/fonts.css"></head>
@@ -3166,7 +3204,7 @@ async function loadBasemap() {
       drawMap();
     }).catch((e) => log(key + ": " + e.message));
   };
-  lyrLoad("parks", j.parks, decodePark); lyrLoad("rivers", j.rivers, decodeLine); lyrLoad("trail", j.trail, decodeLine); lyrLoad("ski", j.ski, decodeSki);
+  lyrLoad("parks", j.parks, decodePark); lyrLoad("rivers", j.rivers, decodeLine); lyrLoad("trail", j.trail, decodeLine); lyrLoad("ski", j.ski, decodeSki); if (typeof j.contours === "string") { LYR.ctLoad = () => { if (LYR.ctAsked) return; LYR.ctAsked = true; lyrLoad("contours", j.contours, decodeContour); }; if (LYR.on.contours) LYR.ctLoad(); } // fetched on first switch-on: the file is the heaviest layer
   (Array.isArray(j.detail) ? j.detail : []).forEach((dd) => { if (!dd || !/^[\w.-]+\.(webp|png|jpe?g)$/.test(String(dd.src || "")) || !Array.isArray(dd.bbox) || dd.bbox.length !== 4) return; const i = new Image(); i.onload = () => drawMap(); i.src = "basemap/" + dd.src; DETAIL.push({ img: i, bbox: dd.bbox.map(Number) }); });
   BM.lakes = (Array.isArray(L) ? L : []).map((l) => {
     if (!l || typeof l !== "object") return null;
@@ -3239,7 +3277,7 @@ function drawDetail() {
    The same 1e5 quantized, delta-encoded rings as maine_water.json. Rivers, the trail, lifts and pistes are open lines:
    decoded without closePath. Parks are a translucent tint with a crisp edge, drawn just above the fills at low alpha,
    below every boundary, the selection, the water and all lettering, so the data steps still read through them. */
-const LYR = { parks: [], rivers: [], trail: [], ski: [], on: { parks: true, rivers: true, trail: true, ski: true }, node: null, hatch: {} };
+const LYR = { parks: [], rivers: [], trail: [], ski: [], contours: [], on: { parks: true, rivers: true, trail: true, ski: true, contours: false }, node: null, hatch: {} };
 try { const o = JSON.parse(localStorage.getItem("mla-layers") || "null"); if (o && typeof o === "object") Object.keys(LYR.on).forEach((k) => { if (typeof o[k] === "boolean") LYR.on[k] = o[k]; }); } catch (e) {}
 function decRuns(parts, closed, path) {
   const runs = [];
@@ -3260,6 +3298,8 @@ function decodePark(f) {
   const p = new Path2D(); decRuns(f.g, true, p);
   return { p, t: PARK_T[f.t] ? f.t : "other_public", n: f.n ? String(f.n) : null, m: f.m ? String(f.m) : "", pa: String(f.pa || ""), ac: num(f.ac) || 0, b: f.b.map(Number), at: Array.isArray(f.p) ? f.p.map(Number) : null, note: f.note ? String(f.note) : "" };
 }
+// a contour level: every line at one elevation, "i" 1 on the darker index lines (make_contours.py)
+function decodeContour(f) { const d = decodeLine(f); if (!d) return null; d.ft = num(f.ft) || 0; d.lv = num(f.i) || 0; return d; }
 function decodeLine(f) {
   if (!f || !Array.isArray(f.g) || !okBB(f.b)) return null;
   const p = new Path2D(), runs = decRuns(f.g, false, p);
@@ -3336,6 +3376,15 @@ function drawRivers(dark) {
   cx.save(); cx.lineJoin = "round"; cx.lineCap = "round";
   for (const w of ws) { cx.strokeStyle = dark ? "rgba(8,14,20,.5)" : "rgba(255,255,255,.5)"; cx.lineWidth = (w * k + 1.6) * lw; cx.stroke(buckets.get(w)); } // a thin casing, so the blue reads on the deepest steps
   for (const w of ws) { cx.strokeStyle = dark ? "#7cb6dd" : "#3a7db4"; cx.lineWidth = w * k * lw; cx.stroke(buckets.get(w)); }
+  cx.restore(); worldTransform();
+}
+// brown topo contours (owner 2026-11-29, a Map layers switch, off at first): thin every 500 ft, heavier every 1,000
+function drawContours(dark) {
+  if (!LYR.on.contours || !LYR.contours.length) return;
+  const lw = 1 / V.s, z = lyrTier(); cx.save(); cx.lineJoin = "round"; cx.lineCap = "round"; cx.setLineDash([]);
+  LYR.contours.forEach((f) => { if (f.lv === 0 && z === 0) return; // 250 ft lines once zoomed in; statewide shows 500 ft
+    const a = f.lv === 2 ? 0.92 : f.lv === 1 ? (z ? 0.62 : 0.34) : 0.42; // statewide, the 1,000 ft lines lead cx.strokeStyle = dark ? `rgba(222,178,124,${a})` : `rgba(196,128,62,${a})`;
+    cx.lineWidth = (f.lv === 2 ? [1.4, 1.7, 2][z] : f.lv === 1 ? [0.55, 1, 1.2][z] : [0.6, 0.7, 0.9][z]) * lw; cx.stroke(f.p); });
   cx.restore(); worldTransform();
 }
 function drawTrail(dark) {
@@ -3537,19 +3586,20 @@ function layerTip(h) {
 }
 // the legend's layer switches: one node, kept across legend redraws so a switch keeps its state
 function layerKey() {
-  const have = { parks: LYR.parks.length, rivers: LYR.rivers.length, trail: LYR.trail.length, ski: LYR.ski.length };
+  const have = { parks: LYR.parks.length, rivers: LYR.rivers.length, trail: LYR.trail.length, ski: LYR.ski.length, contours: LYR.contours.length || (LYR.ctLoad ? 1 : 0) };
   if (!Object.values(have).some(Boolean)) return null;
   const sig = Object.keys(have).map((k) => (have[k] ? 1 : 0)).join("") + (isDark() ? "d" : "l") + (lyrTier() ? 1 : 0);
   if (LYR.node && LYR.node._sig === sig) return LYR.node;
   const dk = isDark(), el = LYR.node || document.createElement("div");
-  if (!LYR.node) { el.className = "lyrkey"; el.addEventListener("change", (e) => { const k = e.target && e.target.dataset && e.target.dataset.lyr; if (!k) return; LYR.on[k] = !!e.target.checked; try { localStorage.setItem("mla-layers", JSON.stringify(LYR.on)); } catch (er) {} drawMap(); }); }
+  if (!LYR.node) { el.className = "lyrkey"; el.addEventListener("change", (e) => { const k = e.target && e.target.dataset && e.target.dataset.lyr; if (!k) return; LYR.on[k] = !!e.target.checked; if (k === "contours" && LYR.on[k] && LYR.ctLoad) LYR.ctLoad(); try { localStorage.setItem("mla-layers", JSON.stringify(LYR.on)); } catch (er) {} drawMap(); }); }
   const sw = {
     parks: `<i style="background:${dk ? "rgba(132,200,150,.3)" : "rgba(22,61,37,.2)"};box-shadow:inset 0 0 0 2px ${dk ? "#b4e0bb" : "#163d25"}"></i>`,
     rivers: `<i style="background:linear-gradient(transparent 5px,${dk ? "#7cb6dd" : "#3a7db4"} 5px 8px,transparent 8px);box-shadow:none"></i>`,
     trail: `<i style="background:repeating-linear-gradient(90deg,${dk ? "#dcaa68" : "#7a4a1e"} 0 5px,transparent 5px 8px) center/100% 3px no-repeat;box-shadow:none"></i>`,
+    contours: `<i style="background:repeating-linear-gradient(180deg,transparent 0 3px,${dk ? "#deb27c" : "#c4803e"} 3px 4px) center/100% 12px no-repeat;box-shadow:none"></i>`,
     ski: `<i class="skisw" style="background:${dk ? "#efe9dc" : "#0a2539"};color:${dk ? "#12110e" : "#fff"}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4l1.2 1.2M12 12L4 4 5.2 2.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i>`,
   };
-  const lab = { parks: "Parks and public lands", rivers: "Named rivers", trail: "Appalachian Trail", ski: "Ski areas" };
+  const lab = { parks: "Parks and public lands", rivers: "Named rivers", trail: "Appalachian Trail", ski: "Ski areas", contours: "Contours, 250 ft zoomed in" };
   el.innerHTML = `<div class="eyebrow">Map layers</div>` + Object.keys(lab).filter((k) => have[k]).map((k) => `<label${k === "parks" ? ' class="wide"' : ""}><input type="checkbox" data-lyr="${k}"${LYR.on[k] ? " checked" : ""}>${sw[k]}<span>${lab[k]}${k === "parks" && !lyrTier() ? " <small>outline only at state zoom</small>" : ""}</span></label>`).join("");
   el._sig = sig; LYR.node = el; return el;
 }
@@ -3691,7 +3741,7 @@ function drawLabels(d, dark) {
     if (!inView(b) || overlaps(b)) return false;
     if (o.within && (b.x0 + 6 < o.within.x0 || b.x1 - 6 > o.within.x1 || b.y0 + 2 < o.within.y0 || b.y1 - 2 > o.within.y1)) return false;
     boxes.push(b); cx.textAlign = "center"; cx.textBaseline = "middle";
-    lines.forEach((l, i) => { const yy = y - (lh * (lines.length - 1)) / 2 + lh * i; cx.strokeStyle = o.halo || halo; cx.lineWidth = o.haloW || 2; cx.strokeText(l, x, yy); cx.fillStyle = fill; cx.fillText(l, x, yy); });
+    lines.forEach((l, i) => { const yy = y - (lh * (lines.length - 1)) / 2 + lh * i; if (o.outer) { cx.strokeStyle = o.outer; cx.lineWidth = o.outerW || 7; cx.strokeText(l, x, yy); } cx.strokeStyle = o.halo || halo; cx.lineWidth = o.haloW || 2; cx.strokeText(l, x, yy); cx.fillStyle = fill; cx.fillText(l, x, yy); });
     if (o.rule) { cx.fillStyle = o.rule; cx.fillRect(Math.round(x - w / 2), Math.round(y + hgt / 2 + 3), Math.round(w), 1); }
     return true;
   };
@@ -3739,10 +3789,10 @@ function drawLabels(d, dark) {
         // slide the name sideways to sit inside the county's extent, as long as its centre stays on the county
         const xx = Math.max(within.x0 + w / 2 + 6, Math.min(within.x1 - w / 2 - 6, x));
         worldTransform(); const onIt = cx.isPointInPath(pathOf(f), xx * d, y * d, "evenodd"); cx.setTransform(d, 0, 0, d, 0, 0);
-        if (onIt && put(t, xx, y, font, sp, BLAZE(dark), { within, haloW: 3.5, halo: BLAZE_HALO })) { placed = xx; break; } // engraved caps: full ink on a paper halo
+        if (onIt && put(t, xx, y, font, sp, BLAZE(dark), { within, haloW: 3, halo: BLAZE_HALO, outer: BLAZE_OUTER, outerW: 7 })) { placed = xx; break; } // engraved caps: full ink on a paper halo
       }
       const g0 = String(p.geoid), sub = S._nm && S._nm.has(g0) ? "not measured" : S._inl && S._inl.has(g0) ? "no coast" : null;
-      if (sub && placed != null) put(sub, placed, y + 20, `italic 600 16px "Barlow Condensed"`, "0.04em", BLAZE(dark), { haloW: 3.5, halo: BLAZE_HALO });
+      if (sub && placed != null) put(sub, placed, y + 20, `italic 600 16px "Barlow Condensed"`, "0.04em", BLAZE(dark), { haloW: 3, halo: BLAZE_HALO, outer: BLAZE_OUTER, outerW: 7 });
     });
   } else if (S.townsFC) {
     const tf = S.townsFC.features.filter((f) => f.properties.centroid && f !== sel).sort((a, b) => (b.properties.pop_2020 || 0) - (a.properties.pop_2020 || 0));
@@ -3750,7 +3800,7 @@ function drawLabels(d, dark) {
       const p = f.properties; let [x, y] = scr(p.centroid[0], p.centroid[1]);
       if (x < 30 || y < 16 || x > r.width - 30 || y > r.height - 16) { const v = visiblePoint(f); cx.setTransform(d, 0, 0, d, 0, 0); if (!v) return; [x, y] = v; }
       const hub = (p.pop_2020 || 0) >= 1500;
-      put(hub ? String(p.basename || p.name).toUpperCase() : String(p.basename || p.name), x, y, hub ? `700 18px "Barlow Condensed"` : `italic 500 17px "Barlow Condensed"`, hub ? "0.1em" : "0.02em", BLAZE(dark), { haloW: 3, halo: BLAZE_HALO });
+      put(hub ? String(p.basename || p.name).toUpperCase() : String(p.basename || p.name), x, y, hub ? `700 18px "Barlow Condensed"` : `italic 500 17px "Barlow Condensed"`, hub ? "0.1em" : "0.02em", BLAZE(dark), { haloW: 3, halo: BLAZE_HALO, outer: BLAZE_OUTER, outerW: 7 });
     });
   }
   const tierL = lyrTier(); let lakeN = 0;
@@ -3830,11 +3880,11 @@ function reliefShade() {
   try {
     const w = Math.round(img.naturalWidth / 2), h = Math.round(img.naturalHeight / 2);
     const a = document.createElement("canvas"); a.width = w; a.height = h; const ga = a.getContext("2d", { willReadFrequently: true }); ga.drawImage(img, 0, 0, w, h);
-    const b = document.createElement("canvas"); b.width = w; b.height = h; const gb = b.getContext("2d", { willReadFrequently: true }); gb.filter = "blur(10px)"; gb.drawImage(img, 0, 0, w, h);
+    const b = document.createElement("canvas"); b.width = w; b.height = h; const gb = b.getContext("2d", { willReadFrequently: true }); gb.filter = "blur(36px)"; gb.drawImage(img, 0, 0, w, h); // wide enough to keep whole ranges and valleys, not only fine texture (owner: "where is the topographic nature?")
     const A = ga.getImageData(0, 0, w, h), B = gb.getImageData(0, 0, w, h), o = A.data, q = B.data;
     for (let i = 0; i < o.length; i += 4) {
       const l1 = 0.3 * o[i] + 0.59 * o[i + 1] + 0.11 * o[i + 2], l2 = 0.3 * q[i] + 0.59 * q[i + 1] + 0.11 * q[i + 2];
-      const v = Math.max(0, Math.min(255, 128 + (l1 - l2) * 2.4)); o[i] = o[i + 1] = o[i + 2] = v; o[i + 3] = 255;
+      const v = Math.max(0, Math.min(255, 128 + (l1 - l2) * 2.0)); o[i] = o[i + 1] = o[i + 2] = v; o[i + 3] = 255;
     }
     ga.putImageData(A, 0, 0); BM.shade = a;
   } catch (e) { BM.shade = null; log("shade: " + e.message); }
@@ -3844,7 +3894,12 @@ function drawShade(dark) {
   const sh = reliefShade(); if (!sh || !BM.bbox) return;
   const [w, s, e, n] = BM.bbox, [x0, y0] = toW(w, n), [x1, y1] = toW(e, s);
   cx.save(); cx.globalCompositeOperation = dark ? "soft-light" : "multiply"; cx.globalAlpha = dark ? 0.7 : 0.26; // round 12: lighter, so step 1 reads as stone, not grey-olive cx.imageSmoothingEnabled = true;
-  cx.drawImage(sh, x0, y0, x1 - x0, y1 - y0); cx.restore();
+  cx.drawImage(sh, x0, y0, x1 - x0, y1 - y0);
+  // owner 2026-11-29 "where is the topographic nature?": a second, soft-light pass lifts the ridges and deepens the valleys
+  // through every step, so the mountains read in each view without greying the flat low ground
+  cx.globalCompositeOperation = "soft-light"; cx.globalAlpha = dark ? 0.55 : 0.85; cx.drawImage(sh, x0, y0, x1 - x0, y1 - y0);
+  if (!dark) { cx.globalCompositeOperation = "multiply"; cx.globalAlpha = 0.18; cx.drawImage(sh, x0, y0, x1 - x0, y1 - y0); }
+  cx.restore();
 }
 let dotC = {};
 function dotPattern(dark) { // "filtered out": a fine neutral dot screen, so an off unit never reads as a step
@@ -3921,7 +3976,7 @@ function phoneInsets(r) {
 function mapFreeRect() {
   const r = cv.getBoundingClientRect(), f = { L: 10, T: 10, R: r.width - 10, B: r.height - 10 }, lg = $("legend");
   { const pi = phoneInsets(r); if (pi) { f.T = Math.max(f.T, pi.T); f.B = Math.min(f.B, pi.B); } }
-  if (lg && !lg.hidden && lg.offsetParent) { // the legend card counts as covered map at every width, so Maine can never be parked behind it (owner, 2026-11-29)
+  if (lg && !lg.hidden && lg.offsetParent && lg.closest("#mapwrap")) { // the legend card counts as covered map at every width, so Maine can never be parked behind it (owner, 2026-11-29)
     const q = lg.getBoundingClientRect();
     if (q.height > r.height * 0.45 && q.left - r.left > r.width * 0.35) f.R = Math.max(r.width * 0.4, q.left - r.left - 8);
     else if (q.width > r.width * 0.55 && q.top - r.top > r.height * 0.4) f.B = Math.max(r.height * 0.4, q.top - r.top - 8);
@@ -3938,8 +3993,16 @@ function mapFreeRect() {
 }
 // Maine can never be lost (owner notes 3 and 7): while it fits, the whole state stays inside the free map; zoomed
 // in, its edges may come no further in than 40% of the free map. Applied before every redraw, to every layer.
-// county and town names: hunter orange with white piping (owner 2026-11-29)
-const BLAZE = (dark) => (dark ? "#FF6A13" : "#E85A0C"), BLAZE_HALO = "rgba(255,255,255,.95)";
+// county and town names: hunter orange, white piping, a black line outside it (owner 2026-11-29)
+const BLAZE = (dark) => (dark ? "#FF6A13" : "#E85A0C"), BLAZE_HALO = "#ffffff", BLAZE_OUTER = "#1a140e";
+// desktop: the map key lives in the sidebar under the sections, so it never covers the map (owner 2026-11-29); phone keeps its Key popover
+function dockLegend() {
+  const lg = $("legend"), side = $("side"), mw = $("mapwrap"); if (!lg || !side || !mw) return;
+  const want = window.innerWidth >= 901 && !document.body.classList.contains("phone");
+  if (want && lg.parentElement !== side) side.appendChild(lg); else if (!want && lg.parentElement !== mw) mw.appendChild(lg);
+  document.body.classList.toggle("legdock", want);
+}
+addEventListener("resize", () => requestAnimationFrame(dockLegend)); addEventListener("load", dockLegend); setTimeout(dockLegend, 0);
 // how much of the map the timeline bar covers at its foot: the legend and zoom buttons sit above it
 function tlCover() {
   const mw = $("mapwrap"), tl = document.querySelector("footer.tl"); if (!mw || !tl) return;
@@ -4048,7 +4111,7 @@ function drawMap() {
     feats.forEach((f) => { const p = pathOf(f), tf = typeFill && S.typeFill && S.typeFill.get(f.properties.geoid); cx.strokeStyle = tf ? (dark ? "rgba(8,16,12,.7)" : "rgba(10,37,57,.55)") : wmdDrawn ? (dark ? "rgba(222,220,212,.14)" : "rgba(10,37,57,.14)") : dark ? "rgba(222,220,212,.42)" : "rgba(10,37,57,.5)"; cx.lineWidth = (S.county ? 0.8 : 1) * lw; cx.stroke(p); });
     if (dark) { cx.save(); cx.lineJoin = "round"; cx.strokeStyle = "rgba(0,0,0,.55)"; cx.lineWidth = 3.4 * lw; cx.stroke(edges); cx.strokeStyle = "#efe9dc"; cx.lineWidth = 1.3 * lw; cx.stroke(edges); cx.restore(); worldTransform(); }
     else { cx.save(); cx.lineJoin = "round"; cx.strokeStyle = "#8f8a6c"; cx.lineWidth = 1.4 * lw; cx.stroke(lowEdges); cx.restore(); worldTransform(); } // the lowest step's own edge: "very few", never blank
-    try { drawRivers(dark); drawTrail(dark); } catch (e) { log("rivers: " + e.message); } worldTransform();
+    try { drawContours(dark); drawRivers(dark); drawTrail(dark); } catch (e) { log("rivers: " + e.message); } worldTransform();
     if (wmdDrawn) { cx.save(); cx.clip(clip, "nonzero"); cx.lineJoin = "round"; cx.strokeStyle = dark ? "rgba(239,233,220,.55)" : "rgba(26,23,19,.5)"; cx.lineWidth = 1 * lw; WMD.feats.forEach((f) => cx.stroke(pathOf(f))); cx.restore(); worldTransform(); }
     // a statewide series (deer, lobster) is one number for Maine: a glass tint of this year's step over the relief, one outline, no county slabs
     const hn = heatNow(), lead = heatLead(hn);
@@ -6792,17 +6855,17 @@ function chipFit(grid, n) {
   const phone = !!grid.closest("#sheetbody") || window.innerWidth < 600;
   let cols = n <= 2 || !phone ? 1 : 2; // desktop: one wide column of chips (owner, 2026-11-29); the phone sheet keeps two
   const tiles = !phone && n > 2 && (H - gap * (n - 1)) / (n + 0.25) < 28; // too short for one readable line each: equal tiles, two to a row
-  if (tiles) cols = 2;
+  if (tiles) cols = n > 4 && (H - gap * (Math.ceil(n / 2) - 1)) / Math.ceil(n / 2) < 38 ? 3 : 2; // many sections: three narrow tiles to a row (name and number)
   grid.classList.toggle("tiles", tiles);
   grid.classList.toggle("one", cols === 1 && !phone);
   grid.classList.toggle("slim", cols === 1 && !phone && n > 1 && (H - gap * (n - 1)) / (n + 0.25) < 64); // short rows: one line per chip
   const rowH = (c) => { const r = rowsOf(c); return r > 1 ? (H - gap * (r - 1)) / (r - 1 + 1.25) : H; }; // a plain row, the lead row being 1.25 of one
   while (phone && cols < 4 && n - 1 > cols && rowH(cols) < 84 && (W + gap) / (cols + 1) - gap >= 140) cols++;
-  const rows = tiles ? Math.ceil(n / 2) : rowsOf(cols), spare = tiles ? n % 2 : cols > 1 ? (rows - 1) * cols - (n - 1) : 0;
+  const rows = tiles ? Math.ceil(n / cols) : rowsOf(cols), spare = tiles ? rows * cols - n : cols > 1 ? (rows - 1) * cols - (n - 1) : 0;
   grid.style.setProperty("--cc", cols); grid.style.setProperty("--cr", rows); grid.dataset.cols = cols;
   // the lead row is taller: it carries the view's bold number and a real chart (tiles share the height evenly)
   grid.style.gridTemplateRows = tiles ? `repeat(${rows},minmax(0,1fr))` : rows > 1 ? `minmax(0,1.25fr) repeat(${rows - 1},minmax(0,1fr))` : "";
-  kids.forEach((c, i) => { c.style.gridColumn = tiles ? (i === n - 1 && spare ? "1 / -1" : "") : i === 0 && cols > 1 ? "1 / -1" : i === n - 1 && spare ? `span ${spare + 1}` : ""; });
+  kids.forEach((c, i) => { c.style.gridColumn = tiles ? (i === n - 1 && spare ? `span ${spare + 1}` : "") : i === 0 && cols > 1 ? "1 / -1" : i === n - 1 && spare ? `span ${spare + 1}` : ""; });
   const tr = () => kids.forEach(chipTrim); requestAnimationFrame(tr); setTimeout(tr, 60);
 }
 // a takeaway is one line of whole words, no ellipsis: drop trailing clauses, then words, until it fits
