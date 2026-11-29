@@ -399,5 +399,6 @@
  "rivers": "maine_rivers.json",
  "trail": "appalachian_trail.json",
  "ski": "maine_ski.json",
- "contours": "maine_contours.json"
+ "contours": "maine_contours.json",
+ "soil_towns": "maine_soil_towns.json"
 }

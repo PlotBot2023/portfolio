@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FUqNU8muP/roxzLY1htbc+LaW/hxnugBICxXEw3I0Zg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://a0.muscache.com https://z1.muscache.cn; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bWSc95pc67wi4e0iJJ1/YWrYai+MyjYvCDQRdsZLrms='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://a0.muscache.com https://z1.muscache.cn; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3135,6 +3135,22 @@ const MEASURES = {
   none: { label: "Relief only (no fill)", short: "Relief only", group: "This era" },
   popyear: { label: "Population at slider year", short: "Pop. at slider year", hidden: true },
 };
+// statewide soil maps (owner 2026-11-29): town values from basemap/maine_soil_towns.json (make_soil_towns.py, NRCS SSURGO).
+// Statewide every town is filled; a county's own value (its hover) is its towns' land-area-weighted mean.
+// Left off the map on purpose: depth to bedrock (the survey records it only where bedrock shows, so an average reads far
+// too shallow) and septic limitation (nearly every town rates "very limited", so a map would stretch tiny differences).
+const SOIL_F = { hydclprs: ["Wet (hydric) soil", "%"], wtdepaprjunmin_in: ["Spring water table depth", "in"], ph_0_25: ["Soil pH, top 10 in", ""],
+  om_0_25: ["Organic matter, top 10 in", "%"], slopegraddcp: ["Typical slope", "%"] };
+const SOIL = { towns: null, county: new Map(), src: "" };
+function soilVal(p, k) { if (!SOIL.towns || !p) return null; const g = String(p.geoid), r = SOIL.towns[g]; if (r) return r[k] == null ? null : Number(r[k]); const c = SOIL.county.get(g); return c && c[k] != null ? c[k] : null; }
+function soilCounties() {
+  if (!SOIL.towns || !S.allTownsFC) return; const acc = new Map();
+  S.allTownsFC.features.forEach((f) => { const q = f.properties, r = SOIL.towns[String(q.geoid)], cg = String(q.county_geoid || String(q.geoid).slice(0, 5)), a = num(q.area_land_sqmi) || 0; if (!r || !a) return;
+    let o = acc.get(cg); if (!o) acc.set(cg, (o = {})); for (const k in SOIL_F) { const v = r[k]; if (v == null) continue; const s = o[k] || (o[k] = [0, 0]); s[0] += Number(v) * a; s[1] += a; } });
+  SOIL.county = new Map([...acc].map(([g, o]) => [g, Object.fromEntries(Object.entries(o).map(([k, [s, w]]) => [k, w ? s / w : null]))]));
+}
+const soilOn = () => !!(MEASURES[S.measure] && MEASURES[S.measure].soil);
+Object.entries(SOIL_F).forEach(([k, [l, u]]) => { MEASURES["soil_" + k] = { label: `Soil: ${l}${u ? ` (${u})` : ""}, by town`, short: l, group: "Soil", soil: k, unit: u, get: (q) => soilVal(q, k) }; MEASURE_VIEW["soil_" + k] = "land"; });
 let popYearMap = null;
 function seriesFillValue(p) { if (!S.seriesFill) return null; const g = String(p.geoid).length > 5 && p.county_geoid ? p.county_geoid : p.geoid; const v = S.seriesFill.values.get(String(g)); return v == null ? null : v; }
 let fillT = 0.5, fillBin = -1, fillDir = 0; // the last fill's step (0..8) and direction, read by drawMap for its edge
@@ -3152,7 +3168,7 @@ function fillFor(p, stats) {
   fillBin = stats.bin(v); fillDir = stats.dir; fillT = fillBin / 8;
   return zHex(fillBin, stats.dir);
 }
-function layerFeatures() { if (warmUp() && S.countiesFC) return S.countiesFC.features; if (!S.county && S.measure === "type" && S.typesTownState && S.allTownsFC) return S.allTownsFC.features; return S.county && S.townsFC ? S.townsFC.features : S.countiesFC ? S.countiesFC.features : []; }
+function layerFeatures() { if (warmUp() && S.countiesFC) return S.countiesFC.features; if (!S.county && soilOn() && S.allTownsFC) return S.allTownsFC.features; if (!S.county && S.measure === "type" && S.typesTownState && S.allTownsFC) return S.allTownsFC.features; return S.county && S.townsFC ? S.townsFC.features : S.countiesFC ? S.countiesFC.features : []; }
 function measureStats(feats) {
   if (TIMED[S.measure]) return pbStatsNow();
   if (S.measure === "warm" && S.warmOne) return S.warmOne.st;
@@ -3208,6 +3224,11 @@ async function loadBasemap() {
     }).catch((e) => log(key + ": " + e.message));
   };
   lyrLoad("parks", j.parks, decodePark); lyrLoad("rivers", j.rivers, decodeLine); lyrLoad("trail", j.trail, decodeLine); lyrLoad("ski", j.ski, decodeSki); if (typeof j.contours === "string") { LYR.ctLoad = () => { if (LYR.ctAsked) return; LYR.ctAsked = true; lyrLoad("contours", j.contours, decodeContour); }; if (LYR.on.contours) LYR.ctLoad(); } // fetched on first switch-on: the file is the heaviest layer
+  if (typeof j.soil_towns === "string" && /^[\w.-]+\.json$/.test(j.soil_towns)) fetch("basemap/" + j.soil_towns).then((r) => (r.ok ? r.json() : null)).then(async (w) => {
+    if (!w || !w.towns) return; SOIL.towns = w.towns; const u = String(w.source || "").match(/https?:\/\/[^\s,]+/); if (u) S.sources.add(u[0]);
+    if (!S.allTownsFC) { try { S.allTownsFC = await api("towns", {}); } catch (e) { log("towns: " + e.message); } }
+    soilCounties(); if (soilOn()) render(); else drawMap();
+  }).catch((e) => log("soil towns: " + e.message));
   (Array.isArray(j.detail) ? j.detail : []).forEach((dd) => { if (!dd || !/^[\w.-]+\.(webp|png|jpe?g)$/.test(String(dd.src || "")) || !Array.isArray(dd.bbox) || dd.bbox.length !== 4) return; const i = new Image(); i.onload = () => drawMap(); i.src = "basemap/" + dd.src; DETAIL.push({ img: i, bbox: dd.bbox.map(Number) }); });
   BM.lakes = (Array.isArray(L) ? L : []).map((l) => {
     if (!l || typeof l !== "object") return null;
@@ -4244,7 +4265,7 @@ function renderLegendBody(st, lead) {
       : title("Climate heat by county", esc(S.fillNote || "loading...")) + reliefKey();
   } else if (S.measure !== "none" && MEASURES[S.measure]) {
     const m = MEASURES[S.measure];
-    h = title(m.label) + ramp2(0, 0, brk);
+    h = m.soil ? (SOIL.towns ? title(m.label) + ramp2(0, 0, brk) + `<div class="note">USDA NRCS soil survey (SSURGO), area-weighted over each town</div>` : title(m.label, "Loading the soil survey...")) : title(m.label) + ramp2(0, 0, brk);
   }
   if (S.measure === "none") h = reliefKey(true);
   if (S.highlight) { const shown = highlightFeatures().length; h += `<div class="sw" style="margin-top:8px"><i style="background:rgba(213,58,47,.28);box-shadow:inset 0 0 0 2px #d53a2f"></i><span>${esc(S.highlightLabel)}: ${fmt(shown)} of ${fmt(S.highlight.size)} drawn</span></div><button type="button" id="clearhl">Clear selection</button>`; }
@@ -4274,6 +4295,12 @@ function tipHeat(p) {
     if (T.state) return `<span class="tv">${esc(when)}: <b>${esc(pbValueFmt(v))}</b> ${esc(T.unit)}, Maine</span><span class="tz"><i style="background:${st.hex(v)}"></i>z ${esc(zSign(st.z(v)))} · step ${st.bin(v) + 1} of 9</span><span class="tr">vs ${esc(st.ref)}; not reported by county</span>`;
     const xf = XF.match && XF.lvl === level() && !T.state ? XF.match : null, arr = T.state ? null : PB.cvals ? [...(PB.cvals.get(PB.frames[PB.i]) || new Map()).values()] : [...mm].filter(([u]) => !xf || xf.has(u)).map(([, x]) => x), rk = arr ? zRank(v, arr) : null;
     return `<span class="tv">${esc(when)}: <b>${esc(pbValueFmt(v))}</b> ${esc(T.money || T.div ? "" : T.unit)}</span><span class="tz"><i style="background:${st.hex(v)}"></i>z ${esc(zSign(st.z(v)))}${rk ? ` · rank ${esc(fmt(rk.r))} of ${esc(fmt(rk.n))}` : ""}</span><span class="tr">vs ${esc(st.ref)}${st.pooled ? ", " + esc(st.pooled) : ""}</span>`;
+  }
+  if (soilOn()) {
+    const m = MEASURES[S.measure], st = measureStats(layerFeatures()), v = m.get(p);
+    if (v == null) return `<span>not mapped by the soil survey</span>`;
+    const rk = zRank(v, st.raw), d = Math.abs(v) < 10 ? 2 : 1, u = m.unit === "%" ? "%" : m.unit && m.unit.length <= 3 ? " " + m.unit : "";
+    return `<span class="tv"><b>${esc(v.toFixed(d) + u)}</b>${String(p.geoid).length <= 5 ? " <small>county, its towns averaged</small>" : ""}</span><span class="tz"><i style="background:${st.hex(v)}"></i>z ${esc(zSign(st.z(v)))}${rk ? ` · rank ${esc(fmt(rk.r))} of ${esc(fmt(rk.n))}` : ""}</span><span class="tr">vs ${esc(st.ref)}</span>`;
   }
   if (S.measure === "popyear" || S.measure === "series" || S.measure === "warm") {
     const st = measureStats(layerFeatures()), v = S.measure === "popyear" ? (popYearMap ? popYearMap.get(p.geoid) : null) : S.measure === "warm" ? warmVal(p.geoid) : seriesFillValue(p);
