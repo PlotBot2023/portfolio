@@ -21,10 +21,10 @@ PRIVATE_SITE = "christmas-tree-lane"
 FONT_LINK = re.compile(r'\s*<link\b[^>]*\bhref="https?://fonts\.(googleapis|gstatic)\.com[^"]*"[^>]*>', re.I)
 MANIFEST = re.compile(r'\s*<script type="application/json" id="claude-artifacts-manifest">.*?</script>', re.S)
 CHARSET = re.compile(r'<meta\s+charset=["\']?utf-?8["\']?\s*/?>', re.I)
-BACK = ('<a href="../../projects.html" style="position:fixed;left:12px;top:68px;z-index:9999;display:inline-flex;'
-        'align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #dedcd4;background:#163d25;'
-        'color:#f3efe6;font:700 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px #0006">Back to the portfolio</a>')
-HIDE = ('<style>/* public copy: desktop-only controls hidden */ #install,#connect,.unlock,.unlockbar{display:none!important}'
+BACK = ('<a href="../../projects.html" style="position:fixed;left:12px;top:122px;z-index:9999;display:inline-flex;'
+        'align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #dedcd4;background:#163d25;'
+        'color:#f3efe6;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 3px 10px #0005">&larr; Portfolio</a>')
+HIDE = ('<style>/* public copy: desktop-only controls hidden */ #install,#connect,.unlock,.unlockbar,#panel#panel .unlockmini{display:none!important}'
         '</style><link rel="stylesheet" href="fonts/fonts.css">')
 FAMILIES = "family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Public+Sans:wght@400;500;600;700"
 

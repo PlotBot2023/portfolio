@@ -2180,9 +2180,60 @@ body[data-view="wildlife"] #panel .chip9.lead .cm{color:#FF6A13!important}
 }
 /* a maximized section gets room: the pane widens to about half while one is open, and narrows again on close */
 @media (min-width:901px){main:has(#panel .chipmax:not([hidden])){grid-template-columns:52fr 48fr!important}}
+/* a short pane (owner's 1000x560 window): the place head drops to two lines so every chip keeps a readable row */
+#panel.short.chipmode .hero{padding:6px 12px 8px!important}
+#panel.short .hero .top{margin:0!important;min-height:0!important}
+#panel.short .hero .top .pill,#panel.short .hero .top .honest{display:none!important}
+#panel.short.chipmode .hero .spark{display:none!important}
+#panel.short.chipmode .hero .hrow{margin:0!important;gap:0!important}
+#panel.short.chipmode .hero .figl{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:1px 10px!important;min-width:0!important}
+#panel.short.chipmode .hero .figl .row2{display:contents!important}
+#panel.short.chipmode .hero .figl{flex-direction:row!important;justify-content:flex-start!important;text-align:left!important}
+#panel.short.chipmode .hero .figl .big{order:1!important;flex:none!important;width:auto!important;font-size:30px!important;line-height:1.05!important}
+#panel.short.chipmode .hero .figl .chg{order:2!important;flex:none!important;min-width:0!important}
+#panel.short.chipmode .hero .figl .big-l{order:3!important;flex:1 1 100%!important;white-space:normal!important;font-size:12px!important;line-height:1.25!important;margin:0!important}
+#panel.short .unlockbar{display:none!important}
+#panel.short>div{gap:6px!important;padding-top:6px!important;padding-bottom:6px!important}
+.unlockmini{display:none}
+#panel.short .hero .acts{gap:6px!important}
+#panel.short .hero #opencmp{padding:0 10px!important}
+#panel.short:has(.unlockbar) .hero .unlockmini{display:inline-flex!important;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border-radius:999px;border:1.5px solid var(--line,#c9c2b0);background:transparent;color:inherit;
+  font:700 13px var(--f-display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+#panel.short .hero .unlockmini svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+#panel.short .chipgrid.one.slim .chip9{padding:2px 12px 2px 16px!important}
+/* a short window: the legend is a small strip at the map's foot; the full key and the layer list open on hover (owner: "obscures map") */
+@media (min-width:901px) and (max-height:720px){
+  #mapwrap .legend{top:auto!important;bottom:calc(var(--tlcover,0px) + 10px)!important;width:240px!important;max-width:240px!important;padding:8px 12px!important;gap:3px!important;overflow:visible!important}
+  #mapwrap .legend .lead,#mapwrap .legend .zkey,#mapwrap .legend .zfoot,#mapwrap .legend .tot2,#mapwrap .legend .note,#mapwrap .legend .zends{display:none!important}
+  #mapwrap .legend .zstrip{display:block!important;margin:2px 0 0!important}
+  #mapwrap .legend .zstrip .zcap span:nth-child(2){display:none}
+  #mapwrap .legend .zstrip .zcap{font-size:13px!important}
+  #mapwrap .legend .zstrip .zcells i{height:18px!important;font-size:12px!important}
+  #mapwrap .legend .zstrip .zedges{display:none!important}
+  #mapwrap .legend .lt,#mapwrap .legend .ro .tl2{font-size:14px!important;line-height:1.2!important}
+  #mapwrap .legend .lyrkey{margin-top:2px!important;padding-top:4px!important}
+  #mapwrap .legend .lyrkey .eyebrow::after{content:" \25B8"}
+  #mapwrap .legend .lyrkey label{display:none!important}
+  #mapwrap .legend:hover .lyrkey label,#mapwrap .legend:focus-within .lyrkey label{display:flex!important}
+  #mapwrap .cartouche{top:12px!important;bottom:auto!important}
+  #mapwrap .mapctl{bottom:calc(var(--tlcover,0px) + 10px)!important}
+  footer.tl #snaps,footer.tl .snbtn{display:none!important}
+  footer.tl .tlr{flex:none!important;width:auto!important}
+  footer.tl #pbtotal{white-space:nowrap!important}
+}
+/* tiles: a short pane with many sections, two to a row; the title over the number, a small chart beside it */
+.chipgrid.tiles .chip9{display:grid!important;grid-template-columns:auto minmax(28px,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important;
+  grid-template-areas:"ce ce" "cv cm"!important;align-items:center!important;column-gap:8px!important;row-gap:0!important;padding:5px 10px 5px 12px!important;min-height:0!important}
+.chipgrid.tiles .chip9 .ce{grid-area:ce!important;font-size:12px!important;letter-spacing:.05em!important;white-space:nowrap!important;padding-right:18px!important}
+.chipgrid.tiles .chip9 .cv{grid-area:cv!important;align-self:center!important;margin:0!important}
+.chipgrid.tiles .chip9 .cv b{font-size:22px!important;line-height:1.05!important}
+.chipgrid.tiles .chip9 .cv small,.chipgrid.tiles .chip9 .ct{display:none!important}
+.chipgrid.tiles .chip9 .cm{grid-area:cm!important;display:block!important;align-self:stretch!important;height:auto!important;min-height:0!important;margin:3px 0 2px!important}
+.chipgrid.tiles .chip9 .cm.none{display:none!important}
+.chipgrid.tiles .chip9:has(.cm.none){grid-template-areas:"ce ce" "cv cv"!important}
 </style>
-<style>/* public copy: desktop-only controls hidden */ #install,#connect,.unlock,.unlockbar{display:none!important}</style><link rel="stylesheet" href="fonts/fonts.css"></head>
-<body><a href="../../projects.html" style="position:fixed;left:12px;top:68px;z-index:9999;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #dedcd4;background:#163d25;color:#f3efe6;font:700 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px #0006">Back to the portfolio</a>
+<style>/* public copy: desktop-only controls hidden */ #install,#connect,.unlock,.unlockbar,#panel#panel .unlockmini{display:none!important}</style><link rel="stylesheet" href="fonts/fonts.css"></head>
+<body><a href="../../projects.html" style="position:fixed;left:12px;top:122px;z-index:9999;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #dedcd4;background:#163d25;color:#f3efe6;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 3px 10px #0005">&larr; Portfolio</a>
 <div class="navy"></div>
 <header class="hd">
   <div class="brand"><img id="appicon" alt="" width="52" height="52"><div><div class="eyebrow">Field atlas<span class="ebx"> · towns, land, wildlife</span></div><h1>Maine Land Atlas</h1></div></div>
@@ -3839,6 +3890,13 @@ function mapFreeRect() {
 }
 // Maine can never be lost (owner notes 3 and 7): while it fits, the whole state stays inside the free map; zoomed
 // in, its edges may come no further in than 40% of the free map. Applied before every redraw, to every layer.
+// how much of the map the timeline bar covers at its foot: the legend and zoom buttons sit above it
+function tlCover() {
+  const mw = $("mapwrap"), tl = document.querySelector("footer.tl"); if (!mw || !tl) return;
+  const c = tl.offsetParent || getComputedStyle(tl).position === "sticky" ? Math.max(0, mw.getBoundingClientRect().bottom - tl.getBoundingClientRect().top) : 0;
+  mw.style.setProperty("--tlcover", Math.round(c) + "px");
+}
+addEventListener("resize", () => requestAnimationFrame(tlCover)); addEventListener("load", tlCover); setTimeout(tlCover, 500);
 function clampView() {
   const r = cv.getBoundingClientRect(); if (!(r.width > 40 && r.height > 40) || !(V.s > 0)) return;
   const F = mapFreeRect(), W = F.R - F.L, H = F.B - F.T;
@@ -4401,7 +4459,7 @@ function head(el, sub) {
   const view = VIEWS.find((v) => v[0] === S.view)[1];
   const nm = p ? p.basename || String(p.name).replace(/ County$/, "") : "Maine";
   const kind = S.town ? p.kind || "town" : S.county ? "county" : "state";
-  const acts = `<span class="acts"><span class="pill">${esc(view)} · ${esc(sub || "")}</span>${S.live ? "" : '<span class="honest">sample data</span>'}<button type="button" class="ghost" id="opencmp" title="Compare two places, or one place in two eras"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 7h5M4 12h5M4 17h5M15 7h5M15 12h5M15 17h5"/></svg>Compare</button></span>`;
+  const acts = `<span class="acts"><button type="button" class="unlockmini" title="The desktop app unlocks every town, live" aria-label="Unlock every town, live, in the desktop app"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg></button><span class="pill">${esc(view)} · ${esc(sub || "")}</span>${S.live ? "" : '<span class="honest">sample data</span>'}<button type="button" class="ghost" id="opencmp" title="Compare two places, or one place in two eras"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 7h5M4 12h5M4 17h5M15 7h5M15 12h5M15 17h5"/></svg>Compare</button></span>`;
   h.innerHTML = `<div class="top"><nav class="crumb" id="crumb" aria-label="Breadcrumb"></nav>${full ? acts : ""}</div>` +
     `<div class="hrow"><div class="hl"><h2>${esc(nm)}${kind ? `<small>${esc(kind)}</small>` : ""}</h2>${full ? "" : acts}</div>` +
     `<div class="fig"><div class="figl"><span class="big num" data-count>&nbsp;</span><div class="row2"><span class="big-l eyebrow" data-unit>&nbsp;</span><span class="chg"></span></div></div>${full ? '<div class="spark" aria-hidden="true"></div>' : ""}</div></div>` +
@@ -4409,6 +4467,7 @@ function head(el, sub) {
   h.insertAdjacentHTML("afterbegin", silhouette());
   el.appendChild(h);
   h.querySelector("#opencmp").onclick = () => { S.drill = { kind: "compare" }; render(); };
+  h.querySelectorAll(".unlockmini").forEach((b) => { b.onclick = () => { const f = CHIPS.foot; if (f && f.isConnected) f.click(); }; }); // shown in place of the bar on a short pane
   renderCrumb();
   h.dataset.view = view;
   const mh = $("mhero"); if (mh) mh.innerHTML = `<span class="eyebrow">${esc(S.town ? (S.town.county || "") + " · Maine" : S.county ? "County · Maine" : "State of Maine")} · ${esc(view)}</span><h2>${esc(nm)}</h2><span class="mfig"><span class="big" data-mcount>–</span><span class="munit" data-munit></span></span><span class="chg"></span>`;
@@ -6676,20 +6735,24 @@ function chipGrid(root, store) {
 }
 // the grid reflows to the pane: the fewest columns (2 or more) whose rows stay at least 108 px tall
 function chipFit(grid, n) {
+  const pn = $("panel"); if (pn) pn.classList.toggle("short", window.innerWidth >= 901 && pn.clientHeight < 600); // the pane's own height, not the hero's
   const H = grid.clientHeight, W = grid.clientWidth, gap = 10; if (!H || !W) return;
   const kids = [...grid.children]; n = kids.length; if (!n) return;
   const rowsOf = (c) => (n <= 1 || c <= 1 ? n : 1 + Math.ceil((n - 1) / c));
   const phone = !!grid.closest("#sheetbody") || window.innerWidth < 600;
   let cols = n <= 2 || !phone ? 1 : 2; // desktop: one wide column of chips (owner, 2026-11-29); the phone sheet keeps two
+  const tiles = !phone && n > 2 && (H - gap * (n - 1)) / (n + 0.25) < 28; // too short for one readable line each: equal tiles, two to a row
+  if (tiles) cols = 2;
+  grid.classList.toggle("tiles", tiles);
   grid.classList.toggle("one", cols === 1 && !phone);
   grid.classList.toggle("slim", cols === 1 && !phone && n > 1 && (H - gap * (n - 1)) / (n + 0.25) < 64); // short rows: one line per chip
   const rowH = (c) => { const r = rowsOf(c); return r > 1 ? (H - gap * (r - 1)) / (r - 1 + 1.25) : H; }; // a plain row, the lead row being 1.25 of one
   while (phone && cols < 4 && n - 1 > cols && rowH(cols) < 84 && (W + gap) / (cols + 1) - gap >= 140) cols++;
-  const rows = rowsOf(cols), spare = cols > 1 ? (rows - 1) * cols - (n - 1) : 0;
+  const rows = tiles ? Math.ceil(n / 2) : rowsOf(cols), spare = tiles ? n % 2 : cols > 1 ? (rows - 1) * cols - (n - 1) : 0;
   grid.style.setProperty("--cc", cols); grid.style.setProperty("--cr", rows); grid.dataset.cols = cols;
-  // the lead row is taller: it carries the view's bold number and a real chart
-  grid.style.gridTemplateRows = rows > 1 ? `minmax(0,1.25fr) repeat(${rows - 1},minmax(0,1fr))` : "";
-  kids.forEach((c, i) => { c.style.gridColumn = i === 0 && cols > 1 ? "1 / -1" : i === n - 1 && spare ? `span ${spare + 1}` : ""; });
+  // the lead row is taller: it carries the view's bold number and a real chart (tiles share the height evenly)
+  grid.style.gridTemplateRows = tiles ? `repeat(${rows},minmax(0,1fr))` : rows > 1 ? `minmax(0,1.25fr) repeat(${rows - 1},minmax(0,1fr))` : "";
+  kids.forEach((c, i) => { c.style.gridColumn = tiles ? (i === n - 1 && spare ? "1 / -1" : "") : i === 0 && cols > 1 ? "1 / -1" : i === n - 1 && spare ? `span ${spare + 1}` : ""; });
   const tr = () => kids.forEach(chipTrim); requestAnimationFrame(tr); setTimeout(tr, 60);
 }
 // a takeaway is one line of whole words, no ellipsis: drop trailing clauses, then words, until it fits
