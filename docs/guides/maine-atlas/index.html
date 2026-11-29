@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-A50KzKPkXHr5Gbk8lK2Ij2Sf7wJUmYNwJisQntZ1uCQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://a0.muscache.com https://z1.muscache.cn; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VTynye6dvmp8UdMF0/nnsjBKsA6ne8BoT96APfKfD4Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://a0.muscache.com https://z1.muscache.cn; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -149,7 +149,7 @@ nav.crumb .cur{font-weight:800;padding:0 var(--s4);border-radius:var(--rp);backg
 .tabs button[aria-selected=true]{background:light-dark(var(--paper),#2c3a31);color:light-dark(var(--forest),#fff);box-shadow:0 1px 2px rgb(0 0 0 / .12),0 4px 10px -4px rgb(10 37 57 / .25)}
 
 /* ---------- main split ---------- */
-main{flex:1;display:grid;grid-template-columns:58fr 42fr;min-height:560px}
+main{flex:1;display:grid;grid-template-columns:52fr 48fr;min-height:560px}
 main>*{min-width:0}
 #mapwrap{position:relative;min-height:max(520px,calc(100vh - var(--chrome,280px)));background:radial-gradient(90% 80% at 55% 40%,var(--sea),var(--sea-2));overflow:hidden;box-shadow:inset -1px 0 0 var(--hair)}
 #mapwrap::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px rgb(10 37 57 / .18)}
@@ -2131,6 +2131,58 @@ body[data-view="wildlife"] #panel .chip9.lead .cm{color:#FF6A13!important}
   #sheetbody #drill{order:8}
 }
 @media (max-width:599px) and (prefers-reduced-motion:reduce){#sheet,#mapwrap .mapctl,#legchip .chev{transition:none!important}}
+
+/* owner, 2026-11-29: one wide column of chips; each chip is one row: words on the left, its chart across the right */
+.chipgrid.one .chip9{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important;grid-template-rows:auto minmax(0,1fr) auto!important;
+  grid-template-areas:"ce cm" "cv cm" "ct cm"!important;column-gap:18px!important;row-gap:2px!important;padding:10px 16px 10px 20px!important}
+.chipgrid.one .chip9 .ce{padding-right:0!important}
+.chipgrid.one .chip9 .cv{flex-direction:row!important;align-items:baseline!important;gap:8px!important;align-self:center!important}
+.chipgrid.one .chip9 .cv b{font-size:clamp(24px,min(7cqi,40cqh),44px)!important}
+.chipgrid.one .chip9.lead .cv b{font-size:clamp(28px,min(8.5cqi,46cqh),56px)!important}
+.chipgrid.one .chip9 .cm{grid-area:cm!important;align-self:stretch!important;margin:4px 22px 2px 0!important;min-height:0!important}
+.chipgrid.one .chip9 .ct{-webkit-line-clamp:1!important}
+.chipgrid.one .chip9:has(.cm.none){grid-template-areas:"ce ce" "cv cv" "ct ct"!important}
+@container (max-height:64px){.chipgrid.one .chip9 .ct{display:none}}
+@container (max-height:64px){.chipgrid.one .chip9 .cm{display:block}}
+/* one-column chips keep their chart and unit at any row height (the chart sits beside the words, so it fits) */
+.chipgrid.one .chip9 .cm{display:block!important}
+.chipgrid.one .chip9 .cm.none{display:none!important}
+.chipgrid.one .chip9 .cv small{display:inline!important;max-width:none!important;white-space:nowrap!important}
+.chipgrid.one .chip9 .ct{display:block!important;-webkit-line-clamp:1!important;white-space:nowrap!important;text-overflow:ellipsis!important;font-size:15px!important}
+@container (max-height:56px){.chipgrid.one .chip9 .ct{display:none!important}}
+@media (min-width:901px){main{grid-template-columns:minmax(0,1fr) clamp(320px,24vw,420px)!important}} /* owner: half as wide as 48% */
+/* slim one-column chips: title, number and chart on one line when rows are short (the takeaway stays in the tooltip) */
+.chipgrid.one.slim .chip9{grid-template-columns:minmax(0,.95fr) auto minmax(0,1.05fr)!important;grid-template-rows:minmax(0,1fr)!important;
+  grid-template-areas:"ce cv cm"!important;align-items:center!important;column-gap:14px!important;padding:6px 14px 6px 18px!important}
+.chipgrid.one.slim .chip9 .ce{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:15px!important}
+.chipgrid.one.slim .chip9 .cv{align-self:center!important}
+.chipgrid.one.slim .chip9 .cv b{font-size:clamp(20px,62cqh,30px)!important}
+.chipgrid.one.slim .chip9.lead .cv b{font-size:clamp(22px,66cqh,34px)!important}
+.chipgrid.one.slim .chip9 .cv small{font-size:14px!important}
+.chipgrid.one.slim .chip9 .ct{display:none!important}
+.chipgrid.one.slim .chip9 .cm{align-self:stretch!important;margin:3px 22px 3px 0!important}
+.chipgrid.one.slim .chip9:has(.cm.none){grid-template-columns:minmax(0,.95fr) minmax(0,2fr)!important;grid-template-areas:"ce cv"!important}
+.chipgrid.one.slim .chip9:has(.cm.none) .cv,.chipgrid.one.slim .chip9 .cempty{grid-column:auto!important;grid-area:cv!important}
+/* narrow desktop pane (320-420px, owner 2026-11-29): tabs fit, the place head stacks, chip titles stay whole */
+@media (min-width:901px){
+  .sideband #modes .lab{display:none!important}
+  .sideband #modes{overflow:visible!important;flex-wrap:nowrap!important;gap:2px!important;justify-content:space-between!important}
+  .sideband #modes button{padding:6px 7px!important;font-size:15px!important;min-width:0!important;letter-spacing:0!important}
+  #panel.chipmode .hero .hrow{display:flex!important;flex-wrap:wrap!important;align-items:flex-end!important;gap:2px 10px!important}
+  #panel.chipmode .hero .hl{flex:1 1 100%!important;min-width:0!important}
+  #panel.chipmode .hero .hl h2{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  #panel.chipmode .hero .hl h2 small{display:inline!important;white-space:nowrap!important}
+  #panel.chipmode .hero .fig{display:contents!important}
+  #panel.chipmode .hero .figl{flex:1 1 100%!important;min-width:0!important}
+  #panel.chipmode .hero .figl .row2{white-space:nowrap!important;overflow:hidden!important}
+  #panel.chipmode .hero .spark{flex:1 1 100%!important;height:56px!important;min-width:0!important;margin:2px 0 0!important}
+  .chipgrid.one.slim .chip9{grid-template-columns:max-content auto minmax(36px,1fr)!important;column-gap:10px!important}
+  .chipgrid.one.slim .chip9 .ce{overflow:visible!important;text-overflow:clip!important;font-size:14px!important;letter-spacing:.05em!important}
+  .chipgrid.one.slim .chip9 .cv small{display:none!important}
+  .chipgrid.one.slim .chip9 .cm{margin-right:20px!important}
+}
+/* a maximized section gets room: the pane widens to about half while one is open, and narrows again on close */
+@media (min-width:901px){main:has(#panel .chipmax:not([hidden])){grid-template-columns:52fr 48fr!important}}
 </style>
 <style>/* public copy: desktop-only controls hidden */ #install,#connect,.unlock,.unlockbar{display:none!important}</style><link rel="stylesheet" href="fonts/fonts.css"></head>
 <body><a href="../../projects.html" style="position:fixed;left:12px;top:68px;z-index:9999;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #dedcd4;background:#163d25;color:#f3efe6;font:700 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px #0006">Back to the portfolio</a>
@@ -6630,9 +6682,12 @@ function chipFit(grid, n) {
   const H = grid.clientHeight, W = grid.clientWidth, gap = 10; if (!H || !W) return;
   const kids = [...grid.children]; n = kids.length; if (!n) return;
   const rowsOf = (c) => (n <= 1 || c <= 1 ? n : 1 + Math.ceil((n - 1) / c));
-  let cols = n <= 2 ? 1 : 2;
+  const phone = !!grid.closest("#sheetbody") || window.innerWidth < 600;
+  let cols = n <= 2 || !phone ? 1 : 2; // desktop: one wide column of chips (owner, 2026-11-29); the phone sheet keeps two
+  grid.classList.toggle("one", cols === 1 && !phone);
+  grid.classList.toggle("slim", cols === 1 && !phone && n > 1 && (H - gap * (n - 1)) / (n + 0.25) < 64); // short rows: one line per chip
   const rowH = (c) => { const r = rowsOf(c); return r > 1 ? (H - gap * (r - 1)) / (r - 1 + 1.25) : H; }; // a plain row, the lead row being 1.25 of one
-  while (cols < 4 && n - 1 > cols && rowH(cols) < 84 && (W + gap) / (cols + 1) - gap >= 140) cols++;
+  while (phone && cols < 4 && n - 1 > cols && rowH(cols) < 84 && (W + gap) / (cols + 1) - gap >= 140) cols++;
   const rows = rowsOf(cols), spare = cols > 1 ? (rows - 1) * cols - (n - 1) : 0;
   grid.style.setProperty("--cc", cols); grid.style.setProperty("--cr", rows); grid.dataset.cols = cols;
   // the lead row is taller: it carries the view's bold number and a real chart
