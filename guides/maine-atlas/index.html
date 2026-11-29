@@ -2316,6 +2316,9 @@ body.legdock #panel.short.chipmode .hero .figl .big-l{display:none!important}
 body.legdock #side>#legend .sw{display:none!important}
 body.legdock #side>#legend .rampbar{height:10px!important;margin:2px 0 0!important}
 body.legdock #side>#legend .rl{font-size:12px!important;margin:0!important}
+/* a number-less box in a tile: its short phrase at 14 px so a whole phrase fits */
+.chipgrid.tiles .chip9 .cempty{font-size:14px!important;line-height:1.2!important;gap:6px!important}
+.chipgrid.tiles .chip9 .cempty svg{width:14px!important;height:14px!important;flex:none}
 /* camp-layer:end */
 </style>
 <style>/* public copy: desktop-only controls hidden */ #install,#connect,.unlock,.unlockbar,#panel#panel .unlockmini{display:none!important}</style><link rel="stylesheet" href="fonts/fonts.css"></head>
@@ -6773,6 +6776,7 @@ const PIN_SVG = '<svg class="cpin" viewBox="0 0 24 24" aria-hidden="true"><path 
 function chipPaint(ch, it) {
   const sm = it.summary(it.avoid || []); it.kvNow = numKey(sm.kv);
   if (sm.empty && sm.take && /desktop|;/.test(sm.take)) sm.take = sm.take.split(/;\s|\.\s|:\s/)[0].replace(/\s+for this (place|town)\b/, "").replace(/ is in the live version.*$/, ": desktop app");
+  if (sm.empty && sm.take) sm.take = sm.take.replace(/^Raymond and Fryeburg are packed with the offline sample$/, "2 sample towns");
   const pick = sm.empty && /pick|click|choose|select/i.test(sm.take || "");
   ch.classList.toggle("empty", !!sm.empty); ch.classList.toggle("pick", pick); ch.classList.toggle("txt", !sm.kv && !sm.empty); ch.classList.toggle("word", !!sm.kv && !/\d/.test(sm.kv));
   const body = sm.empty ? `<span class="cempty">${pick ? PIN_SVG : ""}<span>${esc(sm.take || "Not measured here")}</span></span>`
@@ -6897,6 +6901,12 @@ function chipFit(grid, n) {
 }
 // a takeaway is one line of whole words, no ellipsis: drop trailing clauses, then words, until it fits
 function chipTrim(ch) {
+  const ce = ch && ch.querySelector(".cempty>span");
+  if (ce && ce.isConnected && ce.clientHeight) {
+    if (ce.dataset.full == null) ce.dataset.full = ce.textContent; ce.textContent = ce.dataset.full;
+    const over = () => ce.scrollHeight > ce.clientHeight + 1 || ce.scrollWidth > ce.clientWidth + 1;
+    if (over()) { const first = ce.dataset.full.split(/\s+(?:are|is|with|for)\s+|,\s+|:\s+|;\s+|\.\s+/)[0]; ce.textContent = first.split(/\s+/).length >= 2 ? first : "Open to read"; if (over()) ce.textContent = "Open to read"; }
+  }
   const ct = ch && ch.querySelector(".ct"); if (!ct || !ct.isConnected) return;
   if (ct.dataset.full == null) ct.dataset.full = ct.textContent; const full = ct.dataset.full; ct.textContent = full;
   if (!ct.clientWidth || ct.scrollWidth <= ct.clientWidth + 1) return;
