@@ -2472,7 +2472,7 @@ function zLegend(st, f, o = {}) {
   const inRange = (k) => { if (!(st.sd > 0)) return false; const t = st.mean + Z_EDGES[k] * st.sd; return t >= st.lo - 1e-9 && t <= st.hi + 1e-9; };
   const zt = (z) => (z > 0 ? "+" : z < 0 ? "−" : "") + ({ 0.25: "¼", 0.75: "¾", 1.25: "1¼", 2: "2" }[Math.abs(z)] || String(Math.abs(z)));
   const rows = [];
-  for (let b = 8; b >= 0; b--) {
+  for (let b = 0; b <= 8; b++) { // lowest step at the top (owner's reading rule)
     const k = cnt[b] || 0, empty = st.sd > 0 && !(pc[b] || 0), on = o.mark === b;
     const z = b === 0 ? `&lt;${zt(Z_EDGES[0])}` : zt(Z_EDGES[b - 1]);
     const v = !(st.sd > 0) ? (b === 4 ? "all equal" : "") : b === 0 ? (inRange(0) ? `&lt; ${esc(f(st.edgeVal(0)))}` : `<span class="zn">${(pc[0] || 0) ? "lowest" : "none"}</span>`)
@@ -2486,7 +2486,7 @@ function zLegend(st, f, o = {}) {
   const zz = Z_EDGES.map((z, k) => `<span style="${at(k)}">${zt(z)}</span>`).join("");
   const zv = Z_EDGES.map((z, k) => { const ok = st.sd > 0 && below(k) > 0 && below(k) < all; return `<span class="${k % 2 ? "lo" : ""}" style="${at(k)}">${ok ? esc(f(st.edgeVal(k))) : ""}</span>`; }).join("");
   return `<table class="zkey"><caption><span class="zw">${esc(what)}</span><span class="zu">units = ${esc(o.unitWord || "units")} in each step</span></caption><thead><tr><th scope="col" title="${esc(o.unitWord || "units")} in each step">units</th><th scope="col">z ≥</th><th scope="col">value ≥</th></tr></thead><tbody>${rows.join("")}</tbody></table>` +
-    `<div class="zends" aria-hidden="true"><span>▲ ${esc(hiW)}</span><span>▼ ${esc(loW)}</span></div>` +
+    `<div class="zends" aria-hidden="true"><span>▼ ${esc(loW)}</span><span>▲ ${esc(hiW)}</span></div>` +
     `<div class="zstrip" aria-hidden="true"><div class="zcap"><span>${esc(loW)}</span><span>${esc(what)}</span><span>${esc(hiW)}</span></div>` +
     `<div class="zedges zz">${zz}</div><div class="zcells">${cells}</div><div class="zedges zv">${zv}</div></div>` +
     `<div class="zfoot"><span class="zref">z vs ${esc(st.ref)}${o.note ? `, ${esc(o.note)}` : ""}${st.log ? " (log)" : ""}${o.pooled ? `; ${esc(o.pooled)}` : ""}</span><span class="sw nm"><i class="hatch"></i>Not measured</span>` +
@@ -5021,7 +5021,7 @@ async function viewTypes(el) {
       const col = TYPE_COLORS[i % TYPE_COLORS.length];
       const units = doc.units.filter((u) => u.type_id === t.id);
       const bc = new Map(); units.forEach((u) => (u.badges || []).forEach((x) => bc.set(bkey(x), (bc.get(bkey(x)) || 0) + 1)));
-      const topB = [...bc].sort((a, b) => b[1] - a[1]).slice(0, 3);
+      const topB = [...bc].sort((a, b) => b[1] - a[1]).slice(0, 3).reverse();
       const zs = Object.entries(t.centroid_z || {});
       const here = units.filter(inCounty);
       const sh = Math.max(1, Math.min(100, (num(t.share) || 0) * 100));
@@ -5037,7 +5037,7 @@ async function viewTypes(el) {
         ${fingerprint(zs.map(([k, z]) => [labels[k] || k, z]), col)}
         <div class="badges">${topB.map(([k, n]) => badgeHTML(k, info, "×" + n)).join("")}</div>
         <div class="members"><span class="eyebrow">Members${S.county && lvlT === "town" ? " here" : ""}</span><br>${esc(here.slice(0, 8).map((u) => u.name).join(", ")) || "none"}${here.length > 8 ? ` <strong>+${fmt(here.length - 8)} more</strong>` : ""}</div></div></article>`;
-    }).join("");
+    }).reverse().join(""); // smallest share first (owner's reading rule); colors stay with each type
     b.innerHTML = `<div class="cards" aria-label="${esc(titleCase(fam))} types by ${esc(lvlT)}, era ${esc(doc.era)}">${cards}</div>
       <p class="foot"><span><b>${fmt(doc.types.length)}</b> ${esc(fam)} types by ${esc(lvlT)}</span><span>Era <b>${esc(doc.era)}</b> (nearest typed era to ${esc(S.year)})</span><span>k <b>${esc(doc.k)}</b></span><span>silhouette <b>${fmt(doc.silhouette, 2)}</b></span>${doc.partial ? '<span class="honest">partial build</span>' : ""}<span>Fingerprint: the type's centre as z from the state average; faint band ±1 SD. Hover a hold mark for its test.</span></p>
       <div class="bh" style="margin-top:24px"><span class="eyebrow">Earned marks · era ${esc(doc.era)}</span><h3>Badges</h3></div><div class="badges">${(doc.badges || []).map((x) => badgeHTML(x.key, info, "· " + x.n)).join("") || "None"}</div><p class="note" style="margin-top:8px">Hover, focus or tap a badge for its rule.</p>` +
@@ -5271,7 +5271,7 @@ function xtKey(zs, f, cap) {
 function xtStack(el, t, titles) {
   if (!el) return; titles = titles || {};
   const sh = (x) => String(x).replace(/ County$/, ""), A = t.cols, value = S.xt.value, unitW = S.xt.level === "town" ? "towns" : "counties";
-  const tot = t.rows.map((_, i) => t.grid[i].reduce((a, c) => a + (c.n || 0), 0)), Bi = tot.map((v, i) => i).filter((i) => tot[i] > 0).sort((a, b) => tot[b] - tot[a]).slice(0, 16);
+  const tot = t.rows.map((_, i) => t.grid[i].reduce((a, c) => a + (c.n || 0), 0)), Bi = tot.map((v, i) => i).filter((i) => tot[i] > 0).sort((a, b) => tot[b] - tot[a]).slice(0, 16).reverse(); // the 16 biggest, listed smallest first
   if (!t.rows.length || !A.length || !Bi.length) { el.innerHTML = ""; return; }
   // the Cells picker decides the share printed and shaded: row % = each unit's (county's) own mix, otherwise each category's spread
   const byRow = value === "row_pct", share = (i, j) => (byRow ? (tot[i] ? (t.grid[i][j].n || 0) / tot[i] : null) : t.ct[j] ? (t.grid[i][j].n || 0) / t.ct[j] : null);
@@ -5852,7 +5852,7 @@ async function seriesBlock(host, o) {
     const tcols = [{ label: o.monthly ? "Month" : "Year", get: (t) => tLab(t, o.monthly) }].concat(lines.map((l) => ({ label: `${l.label}${o.unit ? " (" + o.unit + ")" : ""}`, n: true, get: (t) => { const p = l.pts.find((x) => x[0] === t); return p ? fmt(p[1], 2) : "–"; } })));
     body.innerHTML = `<div class="ans sm"><span class="w num">${esc(f(last[1]))}</span><div class="u"><b>${esc(o.unitLong || o.unit || "")}</b><span data-base="${esc(m.label)}">${esc(m.label)} · ${esc(tLab(last[0], o.monthly))}</span></div>${chipVs(m.pts, o.back || 10, o.monthly)}</div>` +
       (multi ? `<div class="mmode" role="group" aria-label="Show the series as"><button type="button" data-m="panels">One panel each</button><button type="button" data-m="index">Index, ${esc(o.base || 2000)} = 100</button><button type="button" data-m="log">Overlay, log scale</button></div>` : "") +
-      `<div class="chart ${o.size || "sm"}"></div>` + statRow(m, o) + (o.note ? `<p class="note">${esc(o.note)}</p>` : "") + twin(tcols, tAll.slice().reverse(), "Table twin") + srcLinks(urls);
+      `<div class="chart ${o.size || "sm"}"></div>` + statRow(m, o) + (o.note ? `<p class="note">${esc(o.note)}</p>` : "") + twin(tcols, tAll, "Table twin") + srcLinks(urls);
     const ch = body.querySelector(".chart");
     const spec = { title: o.title, yLabel: o.unit, f, monthly: o.monthly, base: o.base || 2000, vline: o.noVline ? null : S.year,
       series: lines.map((l, i) => ({ name: l.label, short: l.short || l.label, pts: l.pts, color: l.color || PAL[i % PAL.length], dash: wild && i ? HUNT_DASH[i % HUNT_DASH.length] : undefined })) };
@@ -6002,7 +6002,7 @@ async function soilsSection(el, ctx) {
     const bands = [["0-25 cm", "0_25"], ["25-50", "25_50"], ["50-100", "50_100"], ["100-200", "100_200"]].map(([l, k]) => ({ label: l, sand: v("sand_" + k), silt: v("silt_" + k), clay: v("clay_" + k) })).filter((r) => r.sand != null);
     if (bands.length) stackBars(b.querySelector("#stk"), bands, [{ k: "sand", label: "Sand", color: "#b8864b" }, { k: "silt", label: "Silt", color: "#7f8a5a" }, { k: "clay", label: "Clay", color: "#8a4f3a" }]);
     else b.querySelector("#stk").outerHTML = `<p class="note">No horizon texture in the mapped units.</p>`;
-    const mus = (sp.map_units || []).filter((u) => num(u.area_share) > 0).sort((a, c) => c.area_share - a.area_share).slice(0, 8);
+    const mus = (sp.map_units || []).filter((u) => num(u.area_share) > 0).sort((a, c) => c.area_share - a.area_share).slice(0, 8).reverse();
     barChart(b.querySelector("#smu"), mus.map((u) => ({ label: u.muname || u.musym, value: 100 * u.area_share, color: /water/i.test(u.muname || "") ? "#3b7fb6" : "var(--bark)" })), { f: (x) => x.toFixed(0) + "%", title: "Map units by share of area" });
     geoChem(b.querySelector("#geo"), ctx);
   });
@@ -6013,7 +6013,7 @@ async function geoChem(host, ctx) {
   try {
     const g = await api("soil_geochem", { lon: ctx.centroid[0], lat: ctx.centroid[1], n: 1 }); const s = (g.sites || [])[0];
     if (!s) throw new Error("no site found");
-    const hz = (s.horizons && (s.horizons.A || s.horizons.top5 || s.horizons.C)) || {}, mins = Object.values(hz.minerals || {}).map((m) => ({ label: m.name, value: num(m.value) })).filter((m) => m.value != null && m.value > 0).sort((a, b) => b.value - a.value).slice(0, 8);
+    const hz = (s.horizons && (s.horizons.A || s.horizons.top5 || s.horizons.C)) || {}, mins = Object.values(hz.minerals || {}).map((m) => ({ label: m.name, value: num(m.value) })).filter((m) => m.value != null && m.value > 0).sort((a, b) => b.value - a.value).slice(0, 8).reverse();
     gch.innerHTML = `<h4 class="sub">Nearest geochemistry site</h4><p class="note">${esc(s.site_id)} · ${fmt(s.distance_km, 1)} km ${esc(s.direction || "")} · measured at the site, not interpolated</p><div class="chart" id="gmin"></div>` + srcLinks([g.url]);
     barChart(gch.querySelector("#gmin"), mins.map((m) => ({ ...m, color: "var(--c5)" })), { f: (x) => x.toFixed(1) + "%", title: "Minerals, weight %" });
   } catch (e) { gch.innerHTML = `<h4 class="sub">Nearest geochemistry site</h4>` + fEmpty("ground", e instanceof NeedsDesktop ? "USGS soil geochemistry: with the desktop app" : "No geochemistry site found", "Mineral weight percent at the nearest USGS sampling site, measured, never interpolated.", []); }
@@ -6023,7 +6023,7 @@ async function geoChem(host, ctx) {
     const items = (gl.layers || []).filter((l) => (l.units || []).length).slice(0, 2);
     if (!items.length) throw new Error("no geology units");
     ggl.innerHTML = `<h4 class="sub">Geology units</h4>` + items.map((l, i) => `<p class="note">${esc(l.title)}</p><div class="chart" id="gu${i}"></div>`).join("") + srcLinks(items.map((l) => l.url));
-    items.forEach((l, i) => barChart(ggl.querySelector("#gu" + i), l.units.slice().sort((a, b) => b.area_share - a.area_share).slice(0, 5).map((u) => ({ label: u.unit || u.UNIT || u.name || "unit", value: 100 * (num(u.area_share) || 0), color: "var(--c3)" })), { f: (x) => x.toFixed(0) + "%" }));
+    items.forEach((l, i) => barChart(ggl.querySelector("#gu" + i), l.units.slice().sort((a, b) => b.area_share - a.area_share).slice(0, 5).reverse().map((u) => ({ label: u.unit || u.UNIT || u.name || "unit", value: 100 * (num(u.area_share) || 0), color: "var(--c3)" })), { f: (x) => x.toFixed(0) + "%" }));
   } catch (e) { ggl.innerHTML = `<h4 class="sub">Geology units</h4>` + fEmpty("ground", e instanceof NeedsDesktop ? "MGS bedrock and surficial geology: with the desktop app" : "No geology units mapped here", "Bedrock and surficial units with their share of the town.", []); }
 }
 
@@ -6500,7 +6500,7 @@ async function pbPanel(el) {
   box.dataset.chip = pbChipData();
   let srows = []; if (T.series) { try { srows = await rowsOf(T.series); } catch (e) {} } // verify 814: note 10's stat row under the maximized On the map chart too
   const sr = T.div ? "" : statRow({ label: T.label, short: pbTotalLabel(), pts, rows: srows }, { f: pbValueFmt, monthly: T.monthly });
-  box.innerHTML = `<div class="bh"><span class="eyebrow">On the map · ${esc(tLab(PB.frames[a], T.monthly))} to ${esc(tLab(PB.frames[b], T.monthly))} · ${esc(pbTotalLabel())}</span><h3>${esc(T.label)}</h3></div><div class="chart"></div>` + sr + twin([{ label: T.monthly ? "Month" : "Year", get: (r) => tLab(r[0], T.monthly) }, { label: `${T.label} (${T.unit})`, n: true, get: (r) => pbValueFmt(r[1]) }], pts.slice().reverse(), "Table twin");
+  box.innerHTML = `<div class="bh"><span class="eyebrow">On the map · ${esc(tLab(PB.frames[a], T.monthly))} to ${esc(tLab(PB.frames[b], T.monthly))} · ${esc(pbTotalLabel())}</span><h3>${esc(T.label)}</h3></div><div class="chart"></div>` + sr + twin([{ label: T.monthly ? "Month" : "Year", get: (r) => tLab(r[0], T.monthly) }, { label: `${T.label} (${T.unit})`, n: true, get: (r) => pbValueFmt(r[1]) }], pts, "Table twin");
   const hero = el.querySelector(".hero"); if (hero && hero.nextSibling) el.insertBefore(box, hero.nextSibling); else el.appendChild(box);
   const spec = { title: T.label, yLabel: T.unit, series: [{ name: T.label, short: pbTotalLabel(), pts, color: "var(--obs)" }], vline: S.t, marker: null };
   PB.chart = { el: box.querySelector(".chart"), spec };
