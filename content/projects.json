@@ -60,6 +60,57 @@
       ]
     },
     {
+      "id": "maine-atlas",
+      "name": "Maine Land Atlas",
+      "status": "Live",
+      "icon": "map",
+      "picture": {
+        "kind": "image",
+        "src": "assets/maine-atlas/cover.webp",
+        "alt": "Map of Maine on shaded relief, its counties shaded light to dark green by people per square mile, with named rivers, lakes, parks and the Appalachian Trail, beside a panel showing Maine's 1,362,359 people in 2020 and a chart back to 1790."
+      },
+      "stats": [
+        {
+          "n": "1790",
+          "l": "to today, census by census"
+        },
+        {
+          "n": "530",
+          "l": "towns, every county"
+        },
+        {
+          "n": "60+",
+          "l": "public sources, each cited"
+        }
+      ],
+      "methods_label": "Methods",
+      "methods": [
+        "LiDAR",
+        "Mapping",
+        "z-scores",
+        "Clustering",
+        "Projections"
+      ],
+      "link": {
+        "label": "Open the atlas",
+        "href": "guides/maine-atlas/index.html"
+      },
+      "notes": [
+        {
+          "id": "maine-atlas",
+          "button": "Notes",
+          "title": "Maine Land Atlas",
+          "body": "A field atlas of Maine, town by town. The map runs on USGS LiDAR relief with lakes, rivers, parks, public lands, the Appalachian Trail and ski areas, and you can play any series through time, from the 1790 census to this year's numbers.\n\nEvery colour is a z-score in nine fixed steps against the places on screen, light for fewer and dark for more. Towns are typed into archetypes with monikers and badges, populations are projected to 2050 with backtested ranges, and any two measures can be cross-tabbed.\n\nIt covers population, wildlife harvests and surveys, lobster and other landings, farms and Christmas trees, soils and geology, wetlands, groundwater, weather and real estate. Every series names its source document and table, and nothing is estimated where the record is silent.\n\nThis copy runs on built-in sample data. The full version runs a local data service that pulls live LiDAR, soils, weather and more for any place in Maine.",
+          "links": [
+            {
+              "label": "Open the atlas",
+              "href": "guides/maine-atlas/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "leaders",
       "name": "Sports leaderboards and experiments",
       "status": "Live",

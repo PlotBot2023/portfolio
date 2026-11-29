@@ -15,7 +15,7 @@ body-classes: sv-page
       <h1 class="page-title">What I build and measure</h1>
     </div>
     <ul class="rail" aria-label="On this page" style="grid-column:auto">
-      <li>3 projects</li><!-- netflix:count --><li>1 with first results</li><!-- /netflix:count -->
+      <li>4 projects</li><!-- netflix:count --><li>1 with first results</li><!-- /netflix:count -->
     </ul>
   </div>
 
@@ -24,6 +24,10 @@ body-classes: sv-page
       <button class="tile" type="button" data-item="airbnb" aria-pressed="true">
         <span class="mark"><img src="assets/rentals/surface-map.webp" alt=""></span>
         <span class="tt"><span class="name">Rentals Archetypes, worldwide</span><span class="status live">Live</span></span>
+      </button>
+      <button class="tile" type="button" data-item="maine-atlas" aria-pressed="false">
+        <span class="mark"><img src="assets/maine-atlas/cover.webp" alt=""></span>
+        <span class="tt"><span class="name">Maine Land Atlas</span><span class="status live">Live</span></span>
       </button>
       <button class="tile" type="button" data-item="leaders" aria-pressed="false">
         <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/><path d="M19 4l1.2 2.4 2.6.4-1.9 1.8.5 2.6L19 10l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z"/></svg></span>
@@ -52,6 +56,22 @@ body-classes: sv-page
           <div class="foot">
             <ul class="tray slim" aria-label="Methods"><li>Clustering</li><li>Mapping</li><li>Data quality</li></ul>
             <div class="btn-row"><button class="btn" type="button" popovertarget="n-airbnb">Notes</button><a class="btn primary" href="https://plotbot2023.github.io/rentals-archetypes/">Open the project</a></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel rail-top" data-item="maine-atlas" aria-label="Maine Land Atlas">
+        <div class="media inlay"><img src="assets/maine-atlas/cover.webp" alt="Map of Maine on shaded relief, its counties shaded light to dark green by people per square mile, with named rivers, lakes, parks and the Appalachian Trail, beside a panel showing Maine&#x27;s 1,362,359 people in 2020 and a chart back to 1790."></div>
+        <div class="info">
+          <div class="head"><h2>Maine Land Atlas</h2><span class="status live">Live</span></div>
+          <ul class="stats">
+            <li class="stat"><span class="n">1790</span><span class="l">to today, census by census</span></li>
+            <li class="stat"><span class="n">530</span><span class="l">towns, every county</span></li>
+            <li class="stat"><span class="n">60+</span><span class="l">public sources, each cited</span></li>
+          </ul>
+          <div class="foot">
+            <ul class="tray slim" aria-label="Methods"><li>LiDAR</li><li>Mapping</li><li>z-scores</li><li>Clustering</li><li>Projections</li></ul>
+            <div class="btn-row"><button class="btn" type="button" popovertarget="n-maine-atlas">Notes</button><a class="btn primary" href="guides/maine-atlas/index.html">Open the atlas</a></div>
           </div>
         </div>
       </article>
@@ -116,6 +136,14 @@ body-classes: sv-page
   <p>Every listing, host and market in 124 Inside Airbnb markets, sorted into named types by clustering, then mapped: by region, by climate belt, by distance to a shore, an airport and a seaport, and, in Broward County, by which canals reach the open ocean.</p>
   <p>It grew out of the earlier Broward case study, four notebooks that answer what an entire home there earns. That study is still published.</p>
   <div class="btn-row"><a class="btn primary" href="https://plotbot2023.github.io/rentals-archetypes/">Open the project</a><a class="btn" href="airbnb.html">The Broward case study</a><button class="btn" popovertarget="n-airbnb" popovertargetaction="hide">Close</button></div>
+</div>
+<div id="n-maine-atlas" popover class="note">
+  <h3>Maine Land Atlas</h3>
+  <p>A field atlas of Maine, town by town. The map runs on USGS LiDAR relief with lakes, rivers, parks, public lands, the Appalachian Trail and ski areas, and you can play any series through time, from the 1790 census to this year's numbers.</p>
+  <p>Every colour is a z-score in nine fixed steps against the places on screen, light for fewer and dark for more. Towns are typed into archetypes with monikers and badges, populations are projected to 2050 with backtested ranges, and any two measures can be cross-tabbed.</p>
+  <p>It covers population, wildlife harvests and surveys, lobster and other landings, farms and Christmas trees, soils and geology, wetlands, groundwater, weather and real estate. Every series names its source document and table, and nothing is estimated where the record is silent.</p>
+  <p>This copy runs on built-in sample data. The full version runs a local data service that pulls live LiDAR, soils, weather and more for any place in Maine.</p>
+  <div class="btn-row"><a class="btn primary" href="guides/maine-atlas/index.html">Open the atlas</a><button class="btn" popovertarget="n-maine-atlas" popovertargetaction="hide">Close</button></div>
 </div>
 <div id="n-leaders" popover class="note">
   <h3>Leaderboards</h3>
