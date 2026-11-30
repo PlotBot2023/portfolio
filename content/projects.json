@@ -111,6 +111,57 @@
       ]
     },
     {
+      "id": "maine-hof",
+      "name": "Maine Running Hall of Fame",
+      "status": "Live",
+      "icon": "trophy",
+      "picture": {
+        "kind": "image",
+        "src": "assets/maine-hof/cover.webp",
+        "alt": "Dashboard page for Bob Payne, Class of 1998: his photo carrying the Olympic torch, his crests, his best times on race clocks and his race finishes on plates, each with how many runners he beat."
+      },
+      "stats": [
+        {
+          "n": "140",
+          "l": "inductees, race by race"
+        },
+        {
+          "n": "836K",
+          "l": "finishers read from 1978 to 2015"
+        },
+        {
+          "n": "1897",
+          "l": "to 2019 at the Boston Marathon"
+        }
+      ],
+      "methods_label": "Methods",
+      "methods": [
+        "PDF parsing",
+        "Record linkage",
+        "Age grading",
+        "Weather joins",
+        "Postgres"
+      ],
+      "link": {
+        "label": "Open the dashboard",
+        "href": "https://plotbot2023.github.io/maine-running-hof/"
+      },
+      "notes": [
+        {
+          "id": "maine-hof",
+          "button": "Notes",
+          "title": "Maine Running Hall of Fame",
+          "body": "Every inductee of the Maine Running Hall of Fame, race by race. The Hall's results books (1999 to 2015) and twenty years of Maine running magazines were read by each word's position on the page, 836,000 finishers in all, and every inductee was matched to their own finishes, with namesakes and misreads checked.\n\nEach runner gets race times in three styles, numbers by race type with 2025 road age grades and race miles, a career curve of age grade by age, the weather from their own start to their finish, and a Boston board built from the B.A.A.'s list of every finisher since 1897.",
+          "links": [
+            {
+              "label": "Open the dashboard",
+              "href": "https://plotbot2023.github.io/maine-running-hof/"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "leaders",
       "name": "Sports leaderboards and experiments",
       "status": "Live",

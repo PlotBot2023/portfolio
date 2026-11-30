@@ -154,7 +154,7 @@ ul.task-list li input[type="checkbox"] {
       <h1 class="page-title">What I build and measure</h1>
     </div>
     <ul class="rail" aria-label="On this page" style="grid-column:auto">
-      <li>4 projects</li><!-- netflix:count --><li>1 with first results</li><!-- /netflix:count -->
+      <li>5 projects</li><!-- netflix:count --><li>1 with first results</li><!-- /netflix:count -->
     </ul>
   </div>
 
@@ -167,6 +167,10 @@ ul.task-list li input[type="checkbox"] {
       <button class="tile" type="button" data-item="maine-atlas" aria-pressed="false">
         <span class="mark"><img src="assets/maine-atlas/cover.webp" alt=""></span>
         <span class="tt"><span class="name">Maine Land Atlas</span><span class="status live">Live</span></span>
+      </button>
+      <button class="tile" type="button" data-item="maine-hof" aria-pressed="false">
+        <span class="mark"><img src="assets/maine-hof/cover.webp" alt=""></span>
+        <span class="tt"><span class="name">Maine Running Hall of Fame</span><span class="status live">Live</span></span>
       </button>
       <button class="tile" type="button" data-item="leaders" aria-pressed="false">
         <span class="mark"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V11M10 20V5M16 20v-6M22 20H2"></path><path d="M19 4l1.2 2.4 2.6.4-1.9 1.8.5 2.6L19 10l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z"></path></svg></span>
@@ -211,6 +215,22 @@ ul.task-list li input[type="checkbox"] {
           <div class="foot">
             <ul class="tray slim" aria-label="Methods"><li>LiDAR</li><li>Mapping</li><li>z-scores</li><li>Clustering</li><li>Projections</li></ul>
             <div class="btn-row"><button class="btn" type="button" popovertarget="n-maine-atlas">Notes</button><a class="btn primary" href="guides/maine-atlas/index.html">Open the atlas</a></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel rail-top" data-item="maine-hof" aria-label="Maine Running Hall of Fame">
+        <div class="media inlay"><img src="assets/maine-hof/cover.webp" alt="Dashboard page for Bob Payne, Class of 1998: his photo carrying the Olympic torch, his crests, his best times on race clocks and his race finishes on plates, each with how many runners he beat."></div>
+        <div class="info">
+          <div class="head"><h2>Maine Running Hall of Fame</h2><span class="status live">Live</span></div>
+          <ul class="stats">
+            <li class="stat"><span class="n">140</span><span class="l">inductees, race by race</span></li>
+            <li class="stat"><span class="n">836K</span><span class="l">finishers read from 1978 to 2015</span></li>
+            <li class="stat"><span class="n">1897</span><span class="l">to 2019 at the Boston Marathon</span></li>
+          </ul>
+          <div class="foot">
+            <ul class="tray slim" aria-label="Methods"><li>PDF parsing</li><li>Record linkage</li><li>Age grading</li><li>Weather joins</li><li>Postgres</li></ul>
+            <div class="btn-row"><button class="btn" type="button" popovertarget="n-maine-hof">Notes</button><a class="btn primary" href="https://plotbot2023.github.io/maine-running-hof/">Open the dashboard</a></div>
           </div>
         </div>
       </article>
@@ -283,6 +303,12 @@ ul.task-list li input[type="checkbox"] {
   <p>It covers population, wildlife harvests and surveys, lobster and other landings, farms and Christmas trees, soils and geology, wetlands, groundwater, weather and real estate. Every series names its source document and table, and nothing is estimated where the record is silent.</p>
   <p>This copy runs on built-in sample data. The full version runs a local data service that pulls live LiDAR, soils, weather and more for any place in Maine.</p>
   <div class="btn-row"><a class="btn primary" href="guides/maine-atlas/index.html">Open the atlas</a><button class="btn" popovertarget="n-maine-atlas" popovertargetaction="hide">Close</button></div>
+</div>
+<div id="n-maine-hof" popover="" class="note">
+  <h3>Maine Running Hall of Fame</h3>
+  <p>Every inductee of the Maine Running Hall of Fame, race by race. The Hall's results books (1999 to 2015) and twenty years of Maine running magazines were read by each word's position on the page, 836,000 finishers in all, and every inductee was matched to their own finishes, with namesakes and misreads checked.</p>
+  <p>Each runner gets race times in three styles, numbers by race type with 2025 road age grades and race miles, a career curve of age grade by age, the weather from their own start to their finish, and a Boston board built from the B.A.A.'s list of every finisher since 1897.</p>
+  <div class="btn-row"><a class="btn primary" href="https://plotbot2023.github.io/maine-running-hof/">Open the dashboard</a><button class="btn" popovertarget="n-maine-hof" popovertargetaction="hide">Close</button></div>
 </div>
 <div id="n-leaders" popover="" class="note">
   <h3>Leaderboards</h3>
