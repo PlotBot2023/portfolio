@@ -1,272 +1,272 @@
 {
- "page": {
-  "title": "Projects, Richard Chute",
-  "description": "A Broward Airbnb market study, sports leaderboards and pre-registered experiments, and a collector's value guide."
- },
- "eyebrow": "Projects",
- "title": "What I build and measure",
- "projects": [
-  {
-   "id": "airbnb",
-   "name": "Rentals Archetypes, worldwide",
-   "status": "Live",
-   "icon": "map",
-   "picture": {
-    "kind": "image",
-    "src": "assets/rentals/surface-map.webp",
-    "alt": "Map of southern Europe with the land coloured in bands by nights booked, green for the busiest markets to red for the quietest, over shaded mountains, each market a named point."
-   },
-   "stats": [
+  "page": {
+    "title": "Projects, Richard Chute",
+    "description": "A Broward Airbnb market study, sports leaderboards and pre-registered experiments, and a collector's value guide."
+  },
+  "eyebrow": "Projects",
+  "title": "What I build and measure",
+  "projects": [
     {
-     "n": "1.7M",
-     "l": "listings read and mapped"
-    },
-    {
-     "n": "124",
-     "l": "markets in 37 countries"
-    },
-    {
-     "n": "16",
-     "l": "types of listing, host and market"
-    }
-   ],
-   "methods_label": "Methods",
-   "methods": [
-    "Clustering",
-    "Mapping",
-    "Data quality"
-   ],
-   "link": {
-    "label": "Open the project",
-    "href": "https://plotbot2023.github.io/rentals-archetypes/"
-   },
-   "notes": [
-    {
-     "id": "airbnb",
-     "button": "Notes",
-     "title": "Rentals Archetypes, worldwide",
-     "body": "Every listing, host and market in 124 Inside Airbnb markets, sorted into named types by clustering, then mapped: by region, by climate belt, by distance to a shore, an airport and a seaport, and, in Broward County, by which canals reach the open ocean.\n\nIt grew out of the earlier Broward case study, four notebooks that answer what an entire home there earns. That study is still published.",
-     "links": [
-      {
-       "label": "Open the project",
-       "href": "https://plotbot2023.github.io/rentals-archetypes/"
+      "id": "airbnb",
+      "name": "Rentals Archetypes, worldwide",
+      "status": "Live",
+      "icon": "map",
+      "picture": {
+        "kind": "image",
+        "src": "assets/rentals/surface-map.webp",
+        "alt": "Map of southern Europe with the land coloured in bands by nights booked, green for the busiest markets to red for the quietest, over shaded mountains, each market a named point."
       },
-      {
-       "label": "The Broward case study",
-       "href": "airbnb.html"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "maine-atlas",
-   "name": "Maine Land Atlas",
-   "status": "Live",
-   "icon": "map",
-   "picture": {
-    "kind": "image",
-    "src": "assets/maine-atlas/cover.webp",
-    "alt": "Map of Maine on shaded relief, its counties shaded light to dark green by people per square mile, with named rivers, lakes, parks and the Appalachian Trail, beside a panel showing Maine's 1,362,359 people in 2020 and a chart back to 1790."
-   },
-   "stats": [
-    {
-     "n": "1790",
-     "l": "to today, census by census"
+      "stats": [
+        {
+          "n": "1.7M",
+          "l": "listings read and mapped"
+        },
+        {
+          "n": "124",
+          "l": "markets in 37 countries"
+        },
+        {
+          "n": "16",
+          "l": "types of listing, host and market"
+        }
+      ],
+      "methods_label": "Methods",
+      "methods": [
+        "Clustering",
+        "Mapping",
+        "Data quality"
+      ],
+      "link": {
+        "label": "Open the project",
+        "href": "https://plotbot2023.github.io/rentals-archetypes/"
+      },
+      "notes": [
+        {
+          "id": "airbnb",
+          "button": "Notes",
+          "title": "Rentals Archetypes, worldwide",
+          "body": "Every listing, host and market in 124 Inside Airbnb markets, sorted into named types by clustering, then mapped: by region, by climate belt, by distance to a shore, an airport and a seaport, and, in Broward County, by which canals reach the open ocean.\n\nIt grew out of the earlier Broward case study, four notebooks that answer what an entire home there earns. That study is still published.",
+          "links": [
+            {
+              "label": "Open the project",
+              "href": "https://plotbot2023.github.io/rentals-archetypes/"
+            },
+            {
+              "label": "The Broward case study",
+              "href": "airbnb.html"
+            }
+          ]
+        }
+      ]
     },
     {
-     "n": "530",
-     "l": "towns, every county"
+      "id": "maine-atlas",
+      "name": "Maine Land Atlas",
+      "status": "Live",
+      "icon": "map",
+      "picture": {
+        "kind": "image",
+        "src": "assets/maine-atlas/cover.webp",
+        "alt": "Map of Maine on shaded relief, its counties shaded light to dark green by people per square mile, with named rivers, lakes, parks and the Appalachian Trail, beside a panel showing Maine's 1,362,359 people in 2020 and a chart back to 1790."
+      },
+      "stats": [
+        {
+          "n": "1790",
+          "l": "to today, census by census"
+        },
+        {
+          "n": "530",
+          "l": "towns, every county"
+        },
+        {
+          "n": "60+",
+          "l": "public sources, each cited"
+        }
+      ],
+      "methods_label": "Methods",
+      "methods": [
+        "LiDAR",
+        "Mapping",
+        "z-scores",
+        "Clustering",
+        "Projections"
+      ],
+      "link": {
+        "label": "Open the atlas",
+        "href": "guides/maine-atlas/index.html"
+      },
+      "notes": [
+        {
+          "id": "maine-atlas",
+          "button": "Notes",
+          "title": "Maine Land Atlas",
+          "body": "A field atlas of Maine, town by town. The map runs on USGS LiDAR relief with lakes, rivers, parks, public lands, the Appalachian Trail and ski areas, and you can play any series through time, from the 1790 census to this year's numbers.\n\nEvery colour is a z-score in nine fixed steps against the places on screen, light for fewer and dark for more. Towns are typed into archetypes with monikers and badges, populations are projected to 2050 with backtested ranges, and any two measures can be cross-tabbed.\n\nIt covers population, wildlife harvests and surveys, lobster and other landings, farms and Christmas trees, soils and geology, wetlands, groundwater, weather and real estate. Every series names its source document and table, and nothing is estimated where the record is silent.\n\nThis copy runs on built-in sample data. The full version runs a local data service that pulls live LiDAR, soils, weather and more for any place in Maine.",
+          "links": [
+            {
+              "label": "Open the atlas",
+              "href": "guides/maine-atlas/index.html"
+            }
+          ]
+        }
+      ]
     },
     {
-     "n": "60+",
-     "l": "public sources, each cited"
-    }
-   ],
-   "methods_label": "Methods",
-   "methods": [
-    "LiDAR",
-    "Mapping",
-    "z-scores",
-    "Clustering",
-    "Projections"
-   ],
-   "link": {
-    "label": "Open the atlas",
-    "href": "guides/maine-atlas/index.html"
-   },
-   "notes": [
-    {
-     "id": "maine-atlas",
-     "button": "Notes",
-     "title": "Maine Land Atlas",
-     "body": "A field atlas of Maine, town by town. The map runs on USGS LiDAR relief with lakes, rivers, parks, public lands, the Appalachian Trail and ski areas, and you can play any series through time, from the 1790 census to this year's numbers.\n\nEvery colour is a z-score in nine fixed steps against the places on screen, light for fewer and dark for more. Towns are typed into archetypes with monikers and badges, populations are projected to 2050 with backtested ranges, and any two measures can be cross-tabbed.\n\nIt covers population, wildlife harvests and surveys, lobster and other landings, farms and Christmas trees, soils and geology, wetlands, groundwater, weather and real estate. Every series names its source document and table, and nothing is estimated where the record is silent.\n\nThis copy runs on built-in sample data. The full version runs a local data service that pulls live LiDAR, soils, weather and more for any place in Maine.",
-     "links": [
-      {
-       "label": "Open the atlas",
-       "href": "guides/maine-atlas/index.html"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "maine-hof",
-   "name": "Maine Running Hall of Fame",
-   "status": "Live",
-   "icon": "trophy",
-   "picture": {
-    "kind": "image",
-    "src": "assets/maine-hof/cover.webp",
-    "alt": "Dashboard page for Bob Payne, Class of 1998: his photo carrying the Olympic torch, his crests, his best times on race clocks and his race finishes on plates, each with how many runners he beat."
-   },
-   "stats": [
-    {
-     "n": "140",
-     "l": "inductees, race by race"
+      "id": "maine-hof",
+      "name": "Maine Running Hall of Fame",
+      "status": "Live",
+      "icon": "trophy",
+      "picture": {
+        "kind": "image",
+        "src": "assets/maine-hof/cover.webp",
+        "alt": "Dashboard page for Bob Payne, Class of 1998: his photo carrying the Olympic torch, his crests, his best times on race clocks and his race finishes on plates, each with how many runners he beat."
+      },
+      "stats": [
+        {
+          "n": "140",
+          "l": "inductees, race by race"
+        },
+        {
+          "n": "836K",
+          "l": "finishers read from 1978 to 2015"
+        },
+        {
+          "n": "1897",
+          "l": "to 2019 at the Boston Marathon"
+        }
+      ],
+      "methods_label": "Methods",
+      "methods": [
+        "PDF parsing",
+        "Record linkage",
+        "Age grading",
+        "Weather joins",
+        "Postgres"
+      ],
+      "link": {
+        "label": "Open the dashboard",
+        "href": "https://plotbot2023.github.io/maine-running-hof/"
+      },
+      "notes": [
+        {
+          "id": "maine-hof",
+          "button": "Notes",
+          "title": "Maine Running Hall of Fame",
+          "body": "Every inductee of the Maine Running Hall of Fame, race by race. The Hall's results books (1999 to 2015) and twenty years of Maine running magazines were read by each word's position on the page, 836,000 finishers in all, and every inductee was matched to their own finishes, with namesakes and misreads checked.\n\nEach runner gets race times in three styles, numbers by race type with 2025 road age grades and race miles, a career curve of age grade by age, the weather from their own start to their finish, and a Boston board built from the B.A.A.'s list of every finisher since 1897.",
+          "links": [
+            {
+              "label": "Open the dashboard",
+              "href": "https://plotbot2023.github.io/maine-running-hof/"
+            }
+          ]
+        }
+      ]
     },
     {
-     "n": "836K",
-     "l": "finishers read from 1978 to 2015"
+      "id": "leaders",
+      "name": "Sports leaderboards and experiments",
+      "status": "Live",
+      "icon": "chart",
+      "picture": {
+        "kind": "scoreline"
+      },
+      "stats": [
+        {
+          "n": "11",
+          "l": "sports, each with its own boards"
+        },
+        {
+          "n": "5",
+          "l": "boards a sport: basic, advanced, betting, accuracy, results"
+        },
+        {
+          "n": "30",
+          "l": "games before a row is ranked"
+        }
+      ],
+      "methods_label": "Methods",
+      "methods": [
+        "z-scores",
+        "Pre-registration",
+        "Holdout tests"
+      ],
+      "link": {
+        "label": "Open the leaderboards",
+        "href": "guides/leaderboards/nfl.html"
+      },
+      "notes": [
+        {
+          "id": "leaders",
+          "button": "Leaderboards",
+          "title": "Leaderboards",
+          "body": "Every sport gets its own leaderboards: basic stats, advanced stats, betting, accuracy and results. Each row is scored against a stated baseline (the league mean, a coin flip, break-even, or the market) and its z-score sets the heat colour, so a number always reads against something.\n\nSmall samples are held back: a row under 30 games is never ranked or coloured. Early in a season the board shows early leaders instead, labelled as early. Every board has a table twin with every row and its notes.\n\nThe leaderboards run live on my own machine; the link opens a dated snapshot of them, built from the same code.",
+          "links": [
+            {
+              "label": "Open the leaderboards",
+              "href": "guides/leaderboards/nfl.html"
+            }
+          ]
+        },
+        {
+          "id": "experiments",
+          "button": "Experiments",
+          "title": "Pre-registered experiments",
+          "body": "Each test writes down its question, data, seasons and pass mark before it runs, and scores its holdout once. A test passes only if it beats its baseline and the market by enough to matter.\n\nEach one ships as a report: the question and verdict with one hero number, what was tested, the results, the checks against the baseline, the market and the holdout, what it means, the limits, and a table twin for every chart. Recent questions: whether pass-rush pressure adds points beyond the box score, and whether a starter's share of production moves with him after a trade or injury.",
+          "links": []
+        }
+      ]
     },
     {
-     "n": "1897",
-     "l": "to 2019 at the Boston Marathon"
-    }
-   ],
-   "methods_label": "Methods",
-   "methods": [
-    "PDF parsing",
-    "Record linkage",
-    "Age grading",
-    "Weather joins",
-    "Postgres"
-   ],
-   "link": {
-    "label": "Open the dashboard",
-    "href": "https://plotbot2023.github.io/maine-running-hof/"
-   },
-   "notes": [
-    {
-     "id": "maine-hof",
-     "button": "Notes",
-     "title": "Maine Running Hall of Fame",
-     "body": "Every inductee of the Maine Running Hall of Fame, race by race. The Hall's results books (1999 to 2015) and twenty years of Maine running magazines were read by each word's position on the page, 836,000 finishers in all, and every inductee was matched to their own finishes, with namesakes and misreads checked.\n\nEach runner gets race times in three styles, numbers by race type with 2025 road age grades and race miles, a career curve of age grade by age, the weather from their own start to their finish, and a Boston board built from the B.A.A.'s list of every finisher since 1897.",
-     "links": [
-      {
-       "label": "Open the dashboard",
-       "href": "https://plotbot2023.github.io/maine-running-hof/"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "leaders",
-   "name": "Sports leaderboards and experiments",
-   "status": "Live",
-   "icon": "chart",
-   "picture": {
-    "kind": "scoreline"
-   },
-   "stats": [
-    {
-     "n": "11",
-     "l": "sports, each with its own boards"
+      "id": "hotwheels",
+      "name": "Hot Wheels value field guide",
+      "status": "Live",
+      "icon": "car",
+      "picture": {
+        "kind": "icon"
+      },
+      "stats": [
+        {
+          "n": "500",
+          "l": "rare pieces on the watch list"
+        },
+        {
+          "n": "Every value",
+          "l": "with its source, basis and date"
+        }
+      ],
+      "methods_label": "Methods",
+      "methods": [
+        "Market research",
+        "Pricing",
+        "Reference design"
+      ],
+      "link": {
+        "label": "Open the guide",
+        "href": "guides/hot-wheels-field-guide.html"
+      },
+      "notes": [
+        {
+          "id": "hotwheels",
+          "button": "Notes",
+          "title": "Hot Wheels value field guide",
+          "body": "How to identify, authenticate, grade and price a collectible car, generation by generation. Every feature is drawn and zoomed, the fake and restoration tells are listed, and a ranked watch list covers 500 rare pieces. Every value carries its source, basis and date.",
+          "links": [
+            {
+              "label": "Open the guide",
+              "href": "guides/hot-wheels-field-guide.html"
+            }
+          ]
+        }
+      ]
     },
     {
-     "n": "5",
-     "l": "boards a sport: basic, advanced, betting, accuracy, results"
-    },
-    {
-     "n": "30",
-     "l": "games before a row is ranked"
+      "id": "netflix",
+      "name": "Netflix mood tags",
+      "generated": "tools/netflix_build.py",
+      "icon": "screen",
+      "picture": {
+        "kind": "icon"
+      },
+      "why": "Its tile, panel, note and count are written by tools/netflix_build.py from the mood-tag results."
     }
-   ],
-   "methods_label": "Methods",
-   "methods": [
-    "z-scores",
-    "Pre-registration",
-    "Holdout tests"
-   ],
-   "link": {
-    "label": "Open the leaderboards",
-    "href": "guides/leaderboards/nfl.html"
-   },
-   "notes": [
-    {
-     "id": "leaders",
-     "button": "Leaderboards",
-     "title": "Leaderboards",
-     "body": "Every sport gets its own leaderboards: basic stats, advanced stats, betting, accuracy and results. Each row is scored against a stated baseline (the league mean, a coin flip, break-even, or the market) and its z-score sets the heat colour, so a number always reads against something.\n\nSmall samples are held back: a row under 30 games is never ranked or coloured. Early in a season the board shows early leaders instead, labelled as early. Every board has a table twin with every row and its notes.\n\nThe leaderboards run live on my own machine; the link opens a dated snapshot of them, built from the same code.",
-     "links": [
-      {
-       "label": "Open the leaderboards",
-       "href": "guides/leaderboards/nfl.html"
-      }
-     ]
-    },
-    {
-     "id": "experiments",
-     "button": "Experiments",
-     "title": "Pre-registered experiments",
-     "body": "Each test writes down its question, data, seasons and pass mark before it runs, and scores its holdout once. A test passes only if it beats its baseline and the market by enough to matter.\n\nEach one ships as a report: the question and verdict with one hero number, what was tested, the results, the checks against the baseline, the market and the holdout, what it means, the limits, and a table twin for every chart. Recent questions: whether pass-rush pressure adds points beyond the box score, and whether a starter's share of production moves with him after a trade or injury.",
-     "links": []
-    }
-   ]
-  },
-  {
-   "id": "hotwheels",
-   "name": "Hot Wheels value field guide",
-   "status": "Live",
-   "icon": "car",
-   "picture": {
-    "kind": "icon"
-   },
-   "stats": [
-    {
-     "n": "500",
-     "l": "rare pieces on the watch list"
-    },
-    {
-     "n": "Every value",
-     "l": "with its source, basis and date"
-    }
-   ],
-   "methods_label": "Methods",
-   "methods": [
-    "Market research",
-    "Pricing",
-    "Reference design"
-   ],
-   "link": {
-    "label": "Open the guide",
-    "href": "guides/hot-wheels-field-guide.html"
-   },
-   "notes": [
-    {
-     "id": "hotwheels",
-     "button": "Notes",
-     "title": "Hot Wheels value field guide",
-     "body": "How to identify, authenticate, grade and price a collectible car, generation by generation. Every feature is drawn and zoomed, the fake and restoration tells are listed, and a ranked watch list covers 500 rare pieces. Every value carries its source, basis and date.",
-     "links": [
-      {
-       "label": "Open the guide",
-       "href": "guides/hot-wheels-field-guide.html"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "netflix",
-   "name": "Netflix mood tags",
-   "generated": "tools/netflix_build.py",
-   "icon": "screen",
-   "picture": {
-    "kind": "icon"
-   },
-   "why": "Its tile, panel, note and count are written by tools/netflix_build.py from the mood-tag results."
-  }
- ]
+  ]
 }
