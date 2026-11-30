@@ -2450,6 +2450,42 @@ body.legdock #side>#legend .rl{font-size:14px!important}
     box-shadow:inset 0 -4px 0 var(--camp-red),inset 0 0 0 1px #0f2a18!important}
   body.camp .sideband #modes button:focus-visible{outline:3px solid var(--camp-red)!important;outline-offset:2px}
 }
+/* the cross-tab key in plain words */
+.xtk2{margin:10px 0 4px}
+.xtk2 .xtk2c{font-size:15px;margin:0 0 6px;color:var(--tx)}
+.xtk2 .xtk2r{display:flex;align-items:center;gap:10px;font:700 15px var(--f-display);color:var(--tx-h)}
+.xtk2 .xtk2r i{flex:1 1 auto;max-width:360px;height:16px;border-radius:8px;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .12)}
+/* the number block stays below the name when a section is open */
+@media (min-width:901px){#panel.chipmode>div .hero .fig,#panel.chipmode>div:has(>.chipmax:not([hidden])) .hero .fig{display:contents!important;grid-area:fg}}
+/* the wetland key sits beside the picture, never on top of it (owner screenshot 2026-11-30) */
+.chipmax .wcard{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(190px,44%)!important;align-items:start!important;gap:0!important}
+.chipmax .wcard .wimg{position:relative!important;aspect-ratio:1/1;height:auto!important;max-height:none!important}
+.chipmax .wcard .wimg canvas{width:100%!important;height:100%!important;display:block}
+.chipmax .wcard .wleg{position:static!important;inset:auto!important;width:auto!important;max-width:none!important;transform:none!important;box-shadow:none!important;border-radius:0!important;margin:0!important}
+/* the wetland card fits its open box: the picture takes the room left (square), the headline stays tight */
+.chipmax .wcard .wimg{height:clamp(140px,calc(100cqh - 120px),460px)!important;width:auto!important;aspect-ratio:1/1;justify-self:start;max-width:100%}
+.chipmax .wcard{grid-template-columns:auto minmax(170px,1fr)!important}
+.chipmax .ans:has(+ .wcard){display:flex!important;align-items:center;gap:10px;margin:0 0 6px!important}
+.chipmax .ans:has(+ .wcard) .w{font-size:28px!important;line-height:1!important;white-space:nowrap}
+.chipmax .ans:has(+ .wcard) .u b{font-size:15px!important}
+.chipmax .ans:has(+ .wcard) .u span{font-size:14px!important}
+.chipmax .wcard .wleg .wh h4{font-size:15px!important}
+.chipmax .wcard .wkey b{font-size:15px!important}
+/* short window, a section open: the place card steps aside so the section gets the room (closing it brings the card back) */
+#panel.short>div:has(>.chipmax:not([hidden]))>.hero{display:none!important}
+#panel.short .chipmax:not([hidden]){margin-top:0!important;border-radius:14px!important}
+/* the wetland card, compact on a short window */
+#panel .chipmax .ans:has(+ .wcard){display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:10px!important;margin:0 0 6px!important}
+#panel .chipmax .ans:has(+ .wcard) .u{min-width:0}
+#panel.short .chipmax .wcard .wleg details.notes{display:none!important}
+#panel.short .chipmax .wcard .wwarn{padding:4px 8px!important;font-size:13px!important}
+#panel.short .chipmax .wcard .wwarn span{display:none!important}
+#panel.short .chipmax .wcard .wleg .wh{padding:6px 10px!important}
+#panel.short .chipmax .wcard .wleg .wh span{display:none!important}
+#panel.short .chipmax .wcard .wkey{padding:2px 0!important}
+/* the square picker above the wetland card, compact on a short window */
+#panel.short .chipmax [data-a]{min-height:30px!important;padding:2px 12px!important;font-size:14px!important}
+#panel.short .chipmax :has(> [data-a]){margin:0 0 6px!important;padding:3px!important;min-height:0!important}
 /* camp-layer:end */
 </style>
 <style>/* public copy: desktop-only controls hidden */ #install,#connect,.unlock,.unlockbar,#panel#panel .unlockmini{display:none!important} body:has(#xfpanel:not([hidden])) .backlink,body:has(#morepop:not([hidden])) .backlink{display:none!important}</style><link rel="stylesheet" href="fonts/fonts.css"></head>
@@ -5377,7 +5413,7 @@ async function localCrosstab(lvl, era, row, col, value, measure) {
   }));
   const ok = rows.length > 1 && cols.length > 1 && N;
   const df = ok ? (rows.length - 1) * (cols.length - 1) : null;
-  return { rows, cols, grid, rt, ct, N, chi2: ok ? chi : null, df, p: ok ? gammaQ(df / 2, chi / 2) : null, cramers_v: ok ? Math.sqrt(chi / (N * (Math.min(rows.length, cols.length) - 1))) : null, era, dropped, local: true };
+  return xtOrder({ rows, cols, grid, rt, ct, N, chi2: ok ? chi : null, df, p: ok ? gammaQ(df / 2, chi / 2) : null, cramers_v: ok ? Math.sqrt(chi / (N * (Math.min(rows.length, cols.length) - 1))) : null, era, dropped, local: true });
 }
 function normalizeXT(r) {
   if (!r || !Array.isArray(r.rows) || !Array.isArray(r.cols) || !Array.isArray(r.cells)) throw new Error("unexpected crosstab shape");
@@ -5387,7 +5423,7 @@ function normalizeXT(r) {
   const ct = Array.isArray(r.col_totals) ? r.col_totals.map(Number) : r.cols.map((_, j) => grid.reduce((s, row) => s + row[j].n, 0));
   const N = num(r.total) != null ? Number(r.total) : rt.reduce((a, b) => a + b, 0);
   grid.forEach((row, i) => row.forEach((c, j) => { c.exp = N ? (rt[i] * ct[j]) / N : 0; }));
-  return { rows: r.rows.map(String), cols: r.cols.map(String), grid, rt, ct, N, chi2: num(r.chi2), df: num(r.dof), p: num(r.p), cramers_v: num(r.cramers_v), era: r.era, dropped: num(r.dropped_missing), lowExp: num(r.share_expected_under_5), variables: r.variables };
+  return xtOrder({ rows: r.rows.map(String), cols: r.cols.map(String), grid, rt, ct, N, chi2: num(r.chi2), df: num(r.dof), p: num(r.p), cramers_v: num(r.cramers_v), era: r.era, dropped: num(r.dropped_missing), lowExp: num(r.share_expected_under_5), variables: r.variables });
 }
 async function crosstab(lvl, era, row, col, value, measure) {
   if (S.live && !row.startsWith("ser:") && !col.startsWith("ser:") && !xfAny(lvl)) {
@@ -5423,11 +5459,21 @@ function xtFocus(t, value) {
   let chi = 0;
   o.grid.forEach((r, i) => r.forEach((c, j) => { c.exp = N ? (rt[i] * ct[j]) / N : 0; if (c.exp > 0) chi += (c.n - c.exp) ** 2 / c.exp; if (value === "row_pct") c.value = rt[i] ? (100 * c.n) / rt[i] : null; else if (value === "col_pct") c.value = ct[j] ? (100 * c.n) / ct[j] : null; }));
   const ok = o.rows.length > 1 && o.cols.length > 1 && N, df = ok ? (o.rows.length - 1) * (o.cols.length - 1) : null;
-  return { ...o, rt, ct, N, chi2: ok ? chi : null, df, p: ok ? gammaQ(df / 2, chi / 2) : null, cramers_v: ok ? Math.sqrt(chi / (N * (Math.min(o.rows.length, o.cols.length) - 1))) : null, lowExp: null };
+  return xtOrder({ ...o, rt, ct, N, chi2: ok ? chi : null, df, p: ok ? gammaQ(df / 2, chi / 2) : null, cramers_v: ok ? Math.sqrt(chi / (N * (Math.min(o.rows.length, o.cols.length) - 1))) : null, lowExp: null });
 }
 function xtChips(t) {
   const chip = (k, v) => `<span class="chip stat"><em>${k}</em> ${v}</span>`;
   return `${chip("χ²", t.chi2 == null ? "–" : esc(t.chi2.toFixed(1)))}${chip("df", esc(t.df == null ? "–" : t.df))}${chip("p", t.p == null ? "–" : t.p < 0.001 ? "&lt; 0.001" : esc(t.p.toFixed(3)))}${chip("Cramér's V", t.cramers_v == null ? "–" : esc(t.cramers_v.toFixed(2)))}${chip("n", fmt(t.N))}${t.local ? '<span class="honest">computed in the page</span>' : ""}${t.focus ? '<span class="honest">this county vs rest</span>' : ""}${t.turned ? '<span class="honest">turned to fit</span>' : ""}`;
+}
+// a label's starting number ("under 500" = 0, "1,000-2,499" = 1000, "10,000+" = 10000); null when it has none
+const xtLow = (s) => { const x = String(s).toLowerCase().replace(/,/g, ""); if (/^(under|less than|below|<)\s*\d/.test(x)) return -1; const m = x.match(/-?\d+(\.\d+)?/); return m ? Number(m[0]) : null; };
+// cross-tab rows and columns whose labels are all numeric ranges are put lowest first; names keep their order
+function xtOrder(t) {
+  if (!t || !Array.isArray(t.cols) || !Array.isArray(t.rows)) return t;
+  const perm = (labs) => { const v = labs.map(xtLow); return v.every((x) => x != null) && labs.length > 1 ? labs.map((_, i) => i).sort((a, b) => v[a] - v[b]) : null; };
+  const pc = perm(t.cols), pr = perm(t.rows); if (!pc && !pr) return t;
+  const ci = pc || t.cols.map((_, j) => j), ri = pr || t.rows.map((_, i) => i);
+  return { ...t, cols: ci.map((j) => t.cols[j]), rows: ri.map((i) => t.rows[i]), grid: ri.map((i) => ci.map((j) => t.grid[i][j])), ct: t.ct ? ci.map((j) => t.ct[j]) : t.ct, rt: t.rt ? ri.map((i) => t.rt[i]) : t.rt };
 }
 function xtTable(t, value, tag, noStats) {
   const dk = isDark();
@@ -5466,14 +5512,9 @@ function xtTable(t, value, tag, noStats) {
 // the table's own key: the nine steps, each with its z edges, the share (or ratio) each edge equals and its cell count
 function xtKey(zs, f, cap) {
   if (!zs || !zs.n) return "";
-  const cols = [];
-  for (let b = 0; b <= 8; b++) {
-    const zl = b === 0 ? null : Z_EDGES[b - 1], k = (zs.counts || [])[b] || 0;
-    const zt = zl == null ? `&lt;${zSign(Z_EDGES[0])}` : `&ge;${zSign(zl)}`;
-    const vt = zs.sd > 0 ? (!k ? "none" : zl == null ? `&lt;${esc(f(zs.edgeVal(0)))}` : `&ge;${esc(f(zs.edgeVal(b - 1)))}`) : b === 4 ? "all" : "";
-    cols.push(`<div class="${zs.sd > 0 && !k ? "zempty" : ""}"><i style="background:${zHex(b, 0)};color:${zInk(b, 0)}">${k ? esc(fmt(k)) : ""}</i><span class="zz">${zt}</span><span class="zv">${vt}</span></div>`);
-  }
-  return `<div class="xtk" role="group" aria-label="Nine heat steps for the table: z edge, the value it equals, and the number of cells in each"><div class="xtkc"><b>${esc(titleCase(cap))}</b>: light = less, dark = more, stepped by z against ${esc(zs.ref)}. Number on a swatch = how many cells fall in that step.</div><div class="xtkg">${cols.join("")}</div></div>`;
+  const lo = zs.sd > 0 ? f(zs.edgeVal(0) < zs.lo ? zs.lo : zs.lo) : "", hi = zs.sd > 0 ? f(zs.hi) : "";
+  const bar = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((b) => zHex(b, 0)).join(",");
+  return `<div class="xtk xtk2"><p class="xtk2c">${esc(String(cap || "").replace(/^shade:\s*/i, "Color: "))}. Lighter is a smaller share, darker a larger one.</p><div class="xtk2r"><span>${esc(lo)}</span><i style="background:linear-gradient(90deg,${bar})"></i><span>${esc(hi)}</span></div></div>`;
 }
 // the answer as a chart: round 13 (owner note 13) a heat grid with every unit named in full (or a 4-letter code with the
 // full name on hover, never an ellipsis), each cell's value printed in ink that flips against its step, axis titles,
@@ -5497,23 +5538,22 @@ function xtStack(el, t, titles) {
     const labB = Bi.map((i) => sh(t.rows[i])), labA = A.map(sh), longW = (labs, fs) => Math.max(...labs.flatMap((l) => l.split(/\s+|(?<=-)/)).map((w) => w.length)) * cwOf(fs);
     // the units (counties) across, each header its full name set at an angle, while each column can still print its value;
     // otherwise the units go down the side, named in full
-    const lwA = Math.min(150, Math.max(70, longW(labA, 14) + 16)), cwAcross = (W - lwA - 40) / Bi.length, across = cwAcross >= 16.5;
+    const lwA = Math.min(150, Math.max(70, longW(labA, 14) + 16)), cwAcross = (W - lwA - 40) / Bi.length, across = cwAcross >= Math.max(56, longW(labB, 13) + 8); // units go across only when every name fits flat; otherwise down the side
     const R = across ? A.map((_, j) => ({ lab: labA[j], j })) : Bi.map((i, k) => ({ lab: labB[k], i }));
     const C = across ? Bi.map((i, k) => ({ lab: labB[k], i })) : A.map((_, j) => ({ lab: labA[j], j }));
     const rowT = across ? titles.a : titles.b, colT = across ? titles.b : titles.a;
     const lw = across ? lwA : Math.min(170, Math.max(...labB.map((x) => x.length)) * 8 + 16), tw = W - lw - 40, cw = tw / C.length, hf = 13;
     const ANG = 62, sn = Math.sin((ANG * Math.PI) / 180);
-    const heads = across ? null : C.map((c) => wrap(c.lab, cw - 4, hf)), nl = across ? 0 : Math.max(...heads.map((h) => h.length));
-    const headH = across ? Math.max(...C.map((c) => c.lab.length)) * cwOf(hf) * sn + 8 : nl * 15;
+    const heads = C.map((c) => wrap(c.lab, cw - 4, hf)), nl = Math.max(...heads.map((h) => h.length)); // flat and whole (owner: "difficult to understand")
+    const headH = nl * 15;
     const top = 22 + headH + 8;
     // the grid takes the room left in the section's frame above its key, so the key is never cut off
     const fr = el.closest(".cmb"), avail = el.classList.contains("fillchart") && fr ? fr.getBoundingClientRect().bottom - el.getBoundingClientRect().top - keyH - 18 : 0, gap = 2;
-    const bh = avail ? Math.max(16, Math.min(46, (avail - top) / R.length - gap)) : across ? 36 : 30, lf = bh < 22 ? 12 : 14, vf = Math.min(lf, Math.max(10, Math.floor(cw / 1.3)));
+    const bh = avail ? Math.max(20, Math.min(52, (avail - top) / R.length - gap)) : across ? 44 : 40, lf = 14, vf = Math.max(13, Math.min(15, Math.floor(cw / 1.3))); // readable for ages 45 to 85
     let g = `<text class="xa" x="${lw + tw / 2}" y="14" text-anchor="middle">${esc(colT || "")} \u2192</text><text class="xa" x="2" y="14">\u2193 ${esc(rowT || "")}</text><text class="xa" x="${lw + tw + 6}" y="${top - 8}">all</text>`;
     C.forEach((c, k) => {
       const x = lw + k * cw + cw / 2;
-      if (across) g += `<text class="ch" x="${x - 2}" y="${top - 8}" transform="rotate(-${ANG} ${x - 2} ${top - 8})" style="font-size:${hf}px"><title>${esc(c.lab)}</title>${esc(c.lab)}</text>`;
-      else { const ls = heads[k]; g += `<text class="ch" x="${x}" y="${top - 8 - (ls.length - 1) * 15}" text-anchor="middle" style="font-size:${hf}px"><title>${esc(c.lab)}</title>${ls.map((l, q) => `<tspan x="${x}" dy="${q ? 15 : 0}">${esc(l)}</tspan>`).join("")}</text>`; }
+      { const ls = heads[k]; g += `<text class="ch" x="${x}" y="${top - 8 - (ls.length - 1) * 15}" text-anchor="middle" style="font-size:${hf}px"><title>${esc(c.lab)}</title>${ls.map((l, q) => `<tspan x="${x}" dy="${q ? 15 : 0}">${esc(l)}</tspan>`).join("")}</text>`; }
     });
     R.forEach((r, ri) => {
       const y = top + ri * (bh + gap), rl = across && r.lab.length * cwOf(lf) > lw - 12 ? wrap(r.lab, lw - 12, lf).slice(0, 2) : [r.lab];
@@ -5522,8 +5562,8 @@ function xtStack(el, t, titles) {
         const i = across ? c.i : r.i, j = across ? r.j : c.j, cell = t.grid[i][j], v = share(i, j), x = lw + k * cw; if (v == null) return;
         const b = zs.binT(v), z = zs.zT(v), nm = cell.names || [];
         const tip = `${sh(t.rows[i])} \u00b7 ${sh(t.cols[j])}: ${fmt(cell.n)} ${cell.n === 1 ? (unitW === "towns" ? "town" : "county") : unitW}; ${Math.round(100 * v)}% of the ${fmt(byRow ? tot[i] : t.ct[j])} ${sh(byRow ? t.rows[i] : t.cols[j])} ${unitW}; z ${zSign(z)}, step ${b + 1} of 9` + (nm.length ? `\n${nm.slice(0, 40).join(", ")}${nm.length > 40 ? ` and ${fmt(nm.length - 40)} more` : ""}` : "");
-        const vt = pctCells ? `${Math.round(100 * v)}${cw >= 40 ? "%" : ""}` : cellText(cell, value);
-        g += `<rect x="${x + 1}" y="${y}" width="${Math.max(0, cw - 2)}" height="${bh}" rx="3" style="fill:${zHex(b, 0)}"><title>${esc(tip)}</title></rect><text class="cv" x="${x + cw / 2}" y="${y + bh / 2 + vf / 2 - 1}" text-anchor="middle" style="fill:${zInk(b, 0)};pointer-events:none;font-size:${vf}px">${esc(vt)}</text>`;
+        const shareCell = pctCells || value === "count", vt = shareCell ? `${Math.round(100 * v)}${cw >= 40 ? "%" : ""}` : cellText(cell, value), sub = shareCell && bh >= 34 && cw >= 34 ? `${fmt(cell.n)} ${cell.n === 1 ? (unitW === "towns" ? "town" : "county") : unitW}` : "";
+        g += `<rect x="${x + 1}" y="${y}" width="${Math.max(0, cw - 2)}" height="${bh}" rx="3" style="fill:${zHex(b, 0)}"><title>${esc(tip)}</title></rect><text class="cv" x="${x + cw / 2}" y="${y + bh / 2 + vf / 2 - 1 - (sub ? 7 : 0)}" text-anchor="middle" style="fill:${zInk(b, 0)};pointer-events:none;font-size:${vf}px;font-weight:700">${esc(vt)}</text>` + (sub ? `<text x="${x + cw / 2}" y="${y + bh / 2 + vf / 2 + 9}" text-anchor="middle" style="fill:${zInk(b, 0)};pointer-events:none;font-size:12px;opacity:.85">${esc(sub)}</text>` : "");
       });
       g += `<text x="${lw + tw + 6}" y="${y + bh / 2 + lf / 2 - 1}" style="font-family:var(--f-display);font-weight:700;fill:var(--tx-h);font-size:${lf}px">${fmt(across ? t.ct[r.j] || 0 : tot[r.i])}</text>`;
     });
@@ -6303,17 +6343,19 @@ async function wetlandSection(el, ctx) {
         const mask = await loadImg("data:image/png;base64," + w.png_b64);
         let hs = null; try { const h = await api("hillshade_png", { id: w.dem_id }); if (h && h.png_b64) hs = await loadImg("data:image/png;base64," + h.png_b64); } catch (e) { hs = null; }
         const ac = (n) => { const c = (w.classes || []).find((x) => x.class === n); return c ? num(c.acres) : null; }, aoiAc = num(w.aoi_acres);
-        const total = (ac("Mapped wetland") || 0) + (ac("Likely wet") || 0) + (ac("Possibly wet") || 0);
-        host.innerHTML = `<div class="ans"><span class="w num">${esc(fmt(total, 1))} ac</span><div class="u"><b>flagged of ${esc(fmt(aoiAc, 1))} acres</b><span>${esc(fmt(a.size_m))} m square · ${esc(a.label)}</span></div></div>` +
+        const water = (w.classes || []).reduce((s, c) => s + (num(c.open_water_acres) || 0), 0), wetMapped = Math.max(0, (ac("Mapped wetland") || 0) - water);
+        const total = wetMapped + (ac("Likely wet") || 0) + (ac("Possibly wet") || 0); // owner 2026-11-30: a lake is not wetland
+        const acOf = (n) => (n === "Mapped wetland" ? wetMapped : ac(n));
+        host.innerHTML = `<div class="ans"><span class="w num">${esc(fmt(total, 1))} ac</span><div class="u"><b>wet ground flagged, of ${esc(fmt(aoiAc, 1))} acres</b><span>${esc(fmt(a.size_m))} m square · ${esc(a.label)}${water >= 0.05 ? ` · plus ${esc(fmt(water, 1))} ac open water` : ""}</span></div></div>` +
           `<div class="wcard"><div class="wimg"></div><div class="wleg"><div class="wh"><h4>Wetland screening</h4><span>${esc(a.label)}, ${esc(ctx.label)}</span></div><div class="wb">` +
-          WET.map((x) => `<div class="wkey"><i class="k${x.k}"></i><div><b>${esc(x.name)}</b><span>${esc(x.sub)}</span></div><span class="ac">${esc(fmt(ac(x.name), 2))} ac</span></div>`).join("") +
+          WET.map((x) => `<div class="wkey"><i class="k${x.k}"></i><div><b>${esc(x.name)}</b><span>${esc(x.k === 1 && water >= 0.05 ? `${x.sub}; the blue also shows ${fmt(water, 1)} ac of open water` : x.sub)}</span></div><span class="ac">${esc(fmt(acOf(x.name), 2))} ac</span></div>`).join("") +
           `<details class="notes"><summary>How the screen is built</summary><p class="note">Built from mapped wetlands, NRCS soils and a LiDAR wetness model (low, flat ground where water collects). Specks under about 100 sq m are left off the picture; the acres count every screened cell. Open water inside mapped wetland: ${esc(fmt((w.classes || []).reduce((s, c) => s + (num(c.open_water_acres) || 0), 0), 1))} ac.</p></details>` +
           `<div class="wwarn"><b>Screening, not a delineation.</b><span>Have a wetland scientist flag the boundary before any earthwork.</span></div></div></div></div>` +
           twin([{ label: "Evidence", get: (r) => r.title }, { label: "Acres", n: true, get: (r) => fmt(r.acres, 2) }, { label: "% of square", n: true, get: (r) => fmt(r.pct, 1) }], (w.evidence || []).filter((e) => e.available !== false), "Evidence layers") +
           srcLinks((w.sources || []).map((s) => s.url).filter(Boolean)) + `<details class="notes"><summary>Data credits</summary><p class="note">${esc((w.sources || []).map((s) => s.attribution || s.title).filter(Boolean).join(" · "))}</p></details>`;
         host.querySelector(".wimg").appendChild(wetCanvas(w, mask, hs));
         S.wetSq = { center: a.center.slice(), size: a.size_m, label: a.label, img: mask, town: ctx.geoid }; drawMap();
-        b.closest(".box").dataset.chip = JSON.stringify([[`${fmt(total, 1)} ac`, `flagged of ${fmt(aoiAc, 1)} acres`, `${fmt(a.size_m)} m square at ${a.label}: mapped ${fmt(ac("Mapped wetland"), 1)}, likely ${fmt(ac("Likely wet"), 1)}, possibly ${fmt(ac("Possibly wet"), 1)} ac`]]);
+        b.closest(".box").dataset.chip = JSON.stringify([[`${fmt(total, 1)} ac`, `wet ground of ${fmt(aoiAc, 1)} acres`, `${fmt(a.size_m)} m square at ${a.label}: mapped ${fmt(wetMapped, 1)} (plus ${fmt(water, 1)} ac open water), likely ${fmt(ac("Likely wet"), 1)}, possibly ${fmt(ac("Possibly wet"), 1)} ac`]]);
       } catch (e) { host.innerHTML = e instanceof NeedsDesktop ? fEmpty("water", needsLive("Wetland screening"), "", S.live ? [] : SAMPLE_PLACES) : errBox(e); if (e instanceof NeedsDesktop) bindActs(host, SAMPLE_PLACES); }
     };
     await draw();
