@@ -80,6 +80,7 @@ def main():
     t = t.replace('.concat([["9 Christmas Tree Ln", async () => { await goTownByName("Raymond"); S.wetAoi = "9 Christmas Tree Ln"; render(); }]])', "")
     t = t.replace("needs the desktop app", "is in the live version").replace("Needs the desktop app", "In the live version")
     t = t.replace("Live data needs the desktop app", "Sample data; live data is in the live version")
+    t = t.replace("come with the desktop app", "come with the live version")
     if re.search(r"christmas tree l|9 christmas|" + PRIVATE_SITE, t, re.I):  # the industry's "Christmas trees" stay
         raise SystemExit("the page still names Christmas Tree Lane; update the replacements above")
     t, n_charset = CHARSET.subn('<meta charset="utf-8">', t, count=1)
