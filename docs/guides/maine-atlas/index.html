@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qYxk8mEL99ZHY6smCcAT6ULjZE0U2M2jGe7fJItOBMk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://a0.muscache.com https://z1.muscache.cn; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IcOiuyyYA7MydMw2XhxGHTKnn6y7dfer061d2yi3fLs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://a0.muscache.com https://z1.muscache.cn; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2436,6 +2436,23 @@ body.legdock #side>#legend .rl{font-size:14px!important}
 /* a word in the number spot of a one-line box fits whole */
 .chipgrid.one .chip9.word .cv b{font-size:17px!important;white-space:nowrap}
 @media (min-width:901px){#panel.chipmode .hero .hl h2 small{white-space:normal!important;display:inline}}
+/* the search box keeps its hint whole ("Find a place"): it takes room from the measure menu, never the other way */
+@media (min-width:901px){
+  header.hd .search{flex:0 1 204px!important;min-width:204px!important}
+  header.hd .search #q{min-width:0}
+  header.hd .search #qgo{padding:0 12px!important;min-width:0!important}
+  header.hd .hdtools #measure{width:136px!important}
+  header.hd .hdtools .tsel{max-width:150px!important}
+}
+/* the view-mode tabs with definition (owner: "more definition"): each tab outlined and tinted; the chosen one pine with cream lettering */
+@media (min-width:901px){
+  body.camp .sideband #modes button{background:light-dark(#e9e0ca,#22362a)!important;box-shadow:inset 0 0 0 1px light-dark(rgb(106 83 64 / .35),rgb(222 214 190 / .22))!important;
+    color:light-dark(#3a2e22,#e9e2cf)!important;font-weight:700!important}
+  body.camp .sideband #modes button:hover{background:light-dark(#e0d4b8,#2b4434)!important}
+  body.camp .sideband #modes button[aria-selected="true"]{background:#1d4a2c!important;color:#f6f1e4!important;font-weight:800!important;
+    box-shadow:inset 0 -4px 0 var(--camp-red),inset 0 0 0 1px #0f2a18!important}
+  body.camp .sideband #modes button:focus-visible{outline:3px solid var(--camp-red)!important;outline-offset:2px}
+}
 /* camp-layer:end */
 </style>
 <style>/* public copy: desktop-only controls hidden */ #install,#connect,.unlock,.unlockbar,#panel#panel .unlockmini{display:none!important} body:has(#xfpanel:not([hidden])) .backlink,body:has(#morepop:not([hidden])) .backlink{display:none!important}</style><link rel="stylesheet" href="fonts/fonts.css"></head>
@@ -2918,11 +2935,12 @@ async function startBridge() {
 }
 // owner 2026-11-29: "replace sample data with Data Refreshed with the Date"
 const REFRESH = { dates: [] };
+function refreshedOn() { const last = REFRESH.dates.slice().sort().slice(-1)[0] || (S.sample && S.sample.meta && String(S.sample.meta.as_of || "").slice(0, 10)); return last && /^\d{4}-\d{2}-\d{2}$/.test(last) ? new Date(last + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : ""; }
 function refreshNote(d) {
   if (d) { const s = String(d).slice(0, 10); if (/^\d{4}-\d{2}-\d{2}$/.test(s)) REFRESH.dates.push(s); }
   const last = REFRESH.dates.sort().slice(-1)[0], el = $("bstat"); if (!last || !el || S.live) return;
   const when = new Date(last + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-  el.textContent = `Data refreshed ${when}`; el.title = `The built-in data was last refreshed ${when}; every number links to its source. Live updates come with the desktop app.`;
+  el.textContent = `Data refreshed ${when}`; el.title = `The built-in data was last refreshed ${when}; every number links to its source. Live updates come with the live version.`;
 }
 async function initDesktop() {
   let d = null;
@@ -5295,7 +5313,7 @@ async function localVars(lvl, era) {
       v.push({ key: `cat:type:${fam}`, label: `${titleCase(fam)} type`, kind: "categorical" });
       (d.badges || []).forEach((x) => v.push({ key: `cat:badge:${fam}:${x.key}`, label: `Badge: ${x.label || x.key}`, kind: "categorical", rule: x.rule }));
       (d.features || []).forEach(([k, l]) => v.push({ key: `bin:${fam}:${k}`, label: `${titleCase(fam)}: ${l} (quintiles)`, kind: "binned", measure: `${fam}:${k}` }));
-    } catch (e) { log(`cross-tab: ${fam} types left out (${e.message})`); }
+    } catch (e) { if (S.live || !(e instanceof NeedsDesktop)) log(`cross-tab: ${fam} types left out (${e.message})`); }
   }
   return v.concat(await seriesVars());
 }
@@ -5870,8 +5888,8 @@ function renderSources() {
   const meta = S.sample && S.sample.meta;
   el.innerHTML = `<details><summary>Sources (${list.length})</summary><ul>${list.map((u) => `<li><a href="${esc(u)}" title="${esc(u)}">${esc(srcName(u))}</a> <small>${esc(hostOf(u))}</small></li>`).join("")}</ul></details>` +
     `<p id="osmattr"${S._skiShown ? "" : " hidden"}>Ski areas: (c) OpenStreetMap contributors, ODbL (openstreetmap.org/copyright).</p>` +
-    `<p>${S.live ? "Live data from the local API." : `Sample data${meta && meta.as_of ? " packed " + esc(meta.as_of) : ""}. Panels marked "In the live version" (address search, land cover, other eras, projections outside Piscataquis, wildlife and habitat types, site reports elsewhere, cut and fill) need live data.`}</p>` +
-    `<details><summary>Bridge log</summary><pre class="log" id="logpre"></pre></details>`;
+    `<p>${S.live ? "Live data from the local API." : `Built-in data${refreshedOn() ? ", refreshed " + esc(refreshedOn()) : ""}. Every number links to its source above. Live updates and a few extras (address search, land cover, other eras, projections outside Piscataquis, wildlife and habitat types, site reports elsewhere, cut and fill) come with the live version.`}</p>` +
+    (S.desktop ? `<details><summary>Technical log</summary><pre class="log" id="logpre"></pre></details>` : `<pre class="log" id="logpre" hidden></pre>`);
   $("logpre").textContent = logLines.join("\n");
 }
 
@@ -6736,7 +6754,7 @@ async function xfPredicate(lvl) {
 async function xfRefresh(full) {
   const tok = ++XF.tok, lvl = level(); let m = null, n = 0, N = 0;
   try { const units = await xtUnits(lvl); N = units.length; const pred = await xfPredicate(lvl); if (pred) { m = new Set(units.filter(pred).map((p) => String(p.geoid))); n = m.size; } else n = N; }
-  catch (e) { log("filter: " + e.message); if (tok === XF.tok && (XF.retry = (XF.retry || 0) + 1) < 8) setTimeout(() => xfRefresh(full), 800); return; }
+  catch (e) { if (tok === XF.tok && (XF.retry = (XF.retry || 0) + 1) < 8) setTimeout(() => xfRefresh(full), 800); else log("filter: " + e.message); return; }
   if (tok !== XF.tok) return;
   XF.retry = 0; XF.match = m; XF.n = n; XF.N = N; XF.lvl = lvl;
   const cnt = (S.xf[lvl] || []).filter(xfActive).length; $("xfn").textContent = cnt ? String(cnt) : "";
