@@ -400,5 +400,9 @@
  "trail": "appalachian_trail.json",
  "ski": "maine_ski.json",
  "contours": "maine_contours.json",
- "soil_towns": "maine_soil_towns.json"
+ "soil_towns": "maine_soil_towns.json",
+ "soil_reports": "maine_soil_reports.json",
+ "refreshed": "2026-11-29",
+ "timeseries_index": "maine_timeseries_index.json",
+ "timeseries": "maine_timeseries.json"
 }
