@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0JHnyF6jo4xF6ULJk9k0N4H37kFgDv8hth/L4pFsqC0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://a0.muscache.com https://z1.muscache.cn; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pZwu8c2Y97WN30s7RRD2iXoNn5zCGAkLvb4EL68s4cc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://a0.muscache.com https://z1.muscache.cn; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2322,10 +2322,124 @@ body.legdock #side>#legend .rl{font-size:12px!important;margin:0!important}
 /* a number-less box in a tile: its short phrase at 14 px so a whole phrase fits */
 .chipgrid.tiles .chip9 .cempty{font-size:14px!important;line-height:1.2!important;gap:6px!important}
 .chipgrid.tiles .chip9 .cempty svg{width:14px!important;height:14px!important;flex:none}
+/* a section open on a short window: the key tucks away so the open box gets the room; the back button says "All" */
+body.legdock #side:has(#panel.short .chipmax:not([hidden]))>#legend{display:none!important}
+#panel.short .chipmax .cmback .cmbl{display:none}
+/* the place path: bigger, and its "go to" menu (owner: easier from state to county to town; readable for ages 45 to 85) */
+body.camp .crumb button,body.camp .crumb .cur{font-family:var(--f-camp)!important;font-size:16px!important;letter-spacing:0!important;text-transform:none!important;min-height:36px!important;height:auto!important}
+body.camp .crumb .cur{color:var(--camp-red)!important;font-weight:700!important}
+body.camp .crumb>span[aria-hidden]{font-size:16px}
+.crumb select.goto{appearance:none;-webkit-appearance:none;min-height:34px;margin-left:6px;padding:0 12px;border-radius:999px;border:1.5px solid var(--camp-thread,#c9c2b0);background:var(--camp-wool,#f6f1e4);color:var(--camp-ink,#2a2118);font:600 15px var(--f-camp,Georgia,serif);cursor:pointer;max-width:170px}
+.crumb select.goto:focus-visible{outline:3px solid var(--camp-red);outline-offset:2px}
+#panel.short .hero .crumb select.goto{max-width:140px;font-size:14px;min-height:30px;padding:0 10px}
+.crumb select.goto.here{color:var(--camp-red,#9e2a26);font-weight:700}
+.crumb select.goto{margin-left:0}
+/* the place path takes its own line on the place card when the row is short of room */
+#panel .hero .top{flex-wrap:wrap!important;row-gap:4px!important}
+#panel .hero .top .crumb{flex:1 1 auto;min-width:0;flex-wrap:wrap;row-gap:4px}
+/* a short place card: the place path on its own line; the name and number below, with lock and Compare as icons beside them */
+#panel.short.chipmode .hero{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"cr cr" "hr ac";column-gap:8px;row-gap:2px;align-items:start}
+#panel.short.chipmode .hero .top{display:contents!important}
+#panel.short.chipmode .hero .crumb{grid-area:cr;margin:0!important;padding-right:40px}
+#panel.short.chipmode .hero .top .acts{grid-area:ac;display:flex!important;gap:6px;align-self:start;margin-top:4px}
+#panel.short.chipmode .hero .hrow{grid-area:hr;min-width:0}
+#panel.short.chipmode .hero #opencmp{font-size:0!important;width:34px;height:34px;min-height:34px!important;padding:0!important;display:inline-flex;align-items:center;justify-content:center}
+#panel.short.chipmode .hero #opencmp svg{width:18px;height:18px;margin:0!important}
+/* the docked key's steps stay one joined bar at any sidebar width, its words at the 45-85 size */
+body.legdock #side>#legend .zstrip{max-width:480px}
+body.legdock #side>#legend .zstrip .zcells{display:grid!important;grid-template-columns:repeat(9,minmax(0,1fr))!important;gap:2px!important;width:100%!important}
+body.legdock #side>#legend .zstrip .zcells i{width:auto!important;min-width:0!important;height:22px!important;font-size:14px!important;margin:0!important}
+body.legdock #side>#legend .zstrip .zcap span{font-size:14px!important}
+body.legdock #side>#legend .rl{font-size:14px!important}
+/* two-line tiles fit a 36 px row: the name over the number, tight */
+.chipgrid.tiles .chip9{padding:3px 10px 3px 12px!important}
+.chipgrid.tiles .chip9 .ce{line-height:1.1!important}
+.chipgrid.tiles .chip9 .cv b{font-size:20px!important;line-height:1!important}
+/* one header block (owner 2026-11-29, "all three into one"): the view tabs are the top of the place card, wide;
+   an open section's bar joins the card's foot */
+@media (min-width:901px){
+  body.camp .sideband{padding:8px 16px 0!important;background:transparent!important}
+  body.camp .sideband #modes{display:flex!important;width:100%!important;box-sizing:border-box;gap:4px!important;padding:8px 8px 0!important;margin:0!important;
+    background:var(--camp-wool)!important;border-radius:14px 14px 0 0!important;box-shadow:none!important;position:relative;justify-content:stretch!important}
+  body.camp .sideband #modes::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;border-radius:14px 14px 0 0;background:linear-gradient(180deg,var(--camp-red) 0 50%,var(--camp-pine) 50% 100%)}
+  body.camp .sideband #modes button{flex:1 1 0!important;min-width:0!important;justify-content:center!important;text-align:center!important;min-height:38px!important;
+    padding:6px 4px!important;font-size:15px!important;border-radius:10px 10px 0 0!important;background:transparent!important;box-shadow:none!important;color:var(--camp-ink)!important}
+  body.camp .sideband #modes button[aria-selected="true"]{background:var(--camp-wool-2)!important;box-shadow:inset 0 -3px 0 var(--camp-red)!important;font-weight:800!important}
+  body.camp #panel{padding-top:0!important}
+  body.camp #panel>div{padding-top:0!important}
+  body.camp #panel .hero{border-radius:0 0 14px 14px!important;outline:0!important;border-top:1px solid var(--camp-thread)!important}
+  body.camp #panel .hero::before{display:none!important}
+  body.camp #panel>div:has(>.chipmax:not([hidden]))>.hero{border-radius:0!important}
+  body.camp #panel .chipmax:not([hidden]){margin-top:-12px!important;border-radius:0 0 14px 14px!important;border-top:1px dashed var(--camp-thread)!important}
+  body.camp #panel.short .chipmax:not([hidden]){margin-top:-6px!important}
+}
+/* the open section's bar on a narrow sidebar: its name leads (whole, two lines at most); X and Esc go back, so "All" steps aside */
+@container (max-width:520px){}
+#panel .chipmax .cmh{gap:4px!important}
+#panel .chipmax .cmh nav b{min-width:0;font-family:var(--f-camp)!important;font-size:16px!important;font-weight:700!important;line-height:1.15!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+@media (min-width:901px){
+  main:has(#panel .chipmax:not([hidden])) #panel .chipmax .cmh .cmback,main:has(#panel .chipmax:not([hidden])) #panel .chipmax .cmh nav .sep{display:none!important}
+  #panel .chipmax .cmh nav{flex:1 1 auto!important;min-width:90px!important}
+  #panel .chipmax .cmh .cmseg button{padding:0 10px!important;min-height:34px!important}
+  #panel .chipmax .cmh .cmprev,#panel .chipmax .cmh .cmnext,#panel .chipmax .cmh .cmclose{width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important}
+}
+/* At a glance, opened: the place's wells and the map's stats as a grid of cards, no empty bars */
+.chipmax .glance{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:8px!important;align-content:start}
+.chipmax .glance .cap{margin:0!important;min-width:0}
+.chipmax .glance .cap small{white-space:normal!important}
+.chipmax .glance .glead{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:6px;padding-top:8px;border-top:1px dashed var(--camp-thread)}
+.chipmax .glance .glead b{font-family:var(--f-camp);font-size:18px;color:var(--camp-ink)}
+.chipmax .glance .glead small{font-size:15px;color:var(--muted)}
+/* the place title wraps whole rather than clip beside the icons */
+#panel.short.chipmode .hero .hl h2{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.05!important}
+#panel.short.chipmode .hero .hl h2 small{font-size:14px!important}
+/* short place card, final: place menus and the two icons share the top row (menus wrap); name and number get the full width */
+#panel.short.chipmode .hero{grid-template-areas:"cr ac" "hr hr"!important;grid-template-columns:minmax(0,1fr) auto!important}
+#panel.short.chipmode .hero .top .acts{margin-top:0!important}
+#panel .hero .crumb,#panel.short.chipmode .hero .crumb{flex-wrap:wrap!important;max-width:100%;padding-right:0!important}
+#panel .hero .crumb select.goto{max-width:100%}
+#panel.short.chipmode .hero .hl .hnote{display:none!important}
+#panel.short.chipmode .hero .hl h2{white-space:nowrap!important}
+#panel.short.chipmode .hero .hl h2 small{font-size:13px!important}
+/* short place card: menus / name + icons / number, each row at its own width */
+#panel.short.chipmode .hero{grid-template-areas:"cr cr" "h2 ac" "fg fg"!important;grid-template-columns:minmax(0,1fr) auto!important}
+#panel.short.chipmode .hero .hrow{display:contents!important}
+#panel.short.chipmode .hero .hl{grid-area:h2;min-width:0;align-self:center}
+#panel.short.chipmode .hero .figl{grid-area:fg}
+#panel.short.chipmode .hero .top .acts{align-self:center!important}
+#panel.short.chipmode .hero .hl h2{white-space:normal!important}
+/* short window, inside a county or town: the place menus are the title (no repeated name row) */
+#panel.short.chipmode .hero:has(#crumb select.goto.here){grid-template-areas:"cr ac" "fg fg"!important}
+#panel.short.chipmode .hero:has(#crumb select.goto.here) .hl{display:none!important}
+#panel.short.chipmode .hero #crumb select.goto.here{font-size:17px!important;font-weight:700!important;min-height:34px!important}
+/* three-wide tiles: a long name takes two lines, whole */
+.chipgrid.tiles[data-cols="3"] .chip9 .ce{white-space:normal!important;overflow:visible!important;line-height:1.05!important;font-size:12px!important;overflow-wrap:normal}
+.chipgrid.tiles[data-cols="3"] .chip9 .cv b{font-size:18px!important}
+/* tile names: no extra letter spacing, one line */
+.chipgrid.tiles .chip9 .ce{letter-spacing:0!important;padding-right:14px!important}
+.chipgrid.tiles[data-cols="3"] .chip9 .ce{white-space:nowrap!important;padding-right:10px!important}
+/* a word in the number spot (a type name) fits its tile whole */
+.chipgrid.tiles .chip9.word .cv b{font-size:14px!important;line-height:1.1!important;white-space:nowrap}
+/* the place card at every desktop height: menus + icons / title (wraps whole) / number; nothing floats over the menus */
+@media (min-width:901px){
+  #panel.chipmode .hero{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"cr ac" "h2 h2" "fg fg";column-gap:8px;row-gap:2px;align-items:start}
+  #panel.chipmode .hero .top{display:contents!important}
+  #panel.chipmode .hero .crumb{grid-area:cr;flex-wrap:wrap!important;min-width:0;margin:0!important}
+  #panel.chipmode .hero .top .acts{grid-area:ac;position:static!important;display:flex!important;gap:6px;align-self:start}
+  #panel.chipmode .hero .hrow{display:contents!important}
+  #panel.chipmode .hero .hl{grid-area:h2;min-width:0}
+  #panel.chipmode .hero .hl h2{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+  #panel.chipmode .hero .fig{display:contents!important}
+  #panel.chipmode .hero .figl{grid-area:fg;min-width:0}
+  #panel.chipmode .hero .spark{grid-column:1/-1}
+}
+/* a word in the number spot of a one-line box fits whole */
+.chipgrid.one .chip9.word .cv b{font-size:17px!important;white-space:nowrap}
+@media (min-width:901px){#panel.chipmode .hero .hl h2 small{white-space:normal!important;display:inline}}
 /* camp-layer:end */
 </style>
-<style>/* public copy: desktop-only controls hidden */ #install,#connect,.unlock,.unlockbar,#panel#panel .unlockmini{display:none!important}</style><link rel="stylesheet" href="fonts/fonts.css"></head>
-<body class="camp"><a href="../../projects.html" style="position:fixed;left:12px;top:122px;z-index:9999;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #dedcd4;background:#163d25;color:#f3efe6;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 3px 10px #0005">&larr; Portfolio</a>
+<style>/* public copy: desktop-only controls hidden */ #install,#connect,.unlock,.unlockbar,#panel#panel .unlockmini{display:none!important} body:has(#xfpanel:not([hidden])) .backlink,body:has(#morepop:not([hidden])) .backlink{display:none!important}</style><link rel="stylesheet" href="fonts/fonts.css"></head>
+<body class="camp"><a class="backlink" href="../../projects.html" style="position:fixed;left:12px;top:122px;z-index:9999;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #dedcd4;background:#163d25;color:#f3efe6;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 3px 10px #0005">&larr; Portfolio</a>
 <div class="navy"></div>
 <header class="hd">
   <div class="brand"><img id="appicon" alt="" width="52" height="52"><div><div class="eyebrow">Field atlas<span class="ebx"> · towns, land, wildlife</span></div><h1>Maine Land Atlas</h1></div></div>
@@ -2556,7 +2670,7 @@ const logLines = [];
 function log(s) { logLines.push(String(s)); if (logLines.length > 400) logLines.shift(); const el = $("logpre"); if (el) el.textContent = logLines.join("\n"); }
 
 /* ============ sample data ============ */
-const samplePromise = fetch("sample.json").then((r) => (r.ok ? r.json() : null)).catch(() => null).then((d) => { S.sample = d; if (d) Object.keys(d).filter((k) => /^archetypes_/.test(k)).forEach((k) => noteDirs(d[k])); return d; });
+const samplePromise = fetch("sample.json").then((r) => (r.ok ? r.json() : null)).catch(() => null).then((d) => { S.sample = d; if (d && d.meta) refreshNote(d.meta.as_of); if (d) Object.keys(d).filter((k) => /^archetypes_/.test(k)).forEach((k) => noteDirs(d[k])); return d; });
 const normCounty = (c) => String(c || "").toLowerCase().replace(/\s+county$/, "").trim();
 
 function featureBBox(f) {
@@ -2625,6 +2739,40 @@ function sampleLocate(D, q) {
   if (!out.length) throw new NeedsDesktop("Address search is in the live version; offline search knows town and county names and decimal coordinates");
   return out.slice(0, 20);
 }
+// every yearly series the API ships plays on the map (owner 2026-11-29: "I want all features to animate by years available").
+// basemap/maine_timeseries_index.json lists them (make_timeseries.py); maine_timeseries.json holds the values, fetched on first play.
+const TS = { file: "", packP: null };
+function tsGroup(e) {
+  const lv = e.levels || [];
+  if (e.view === "wildlife") return "Wildlife and fishing, statewide";
+  if (e.view === "realestate") return lv.includes("town") ? "Real estate, by town" : lv.includes("county") ? "Real estate, by county" : "Real estate, statewide";
+  return lv.includes("county") ? "Farms and food, by county" : "Farms, food and forest, statewide";
+}
+function tsRegister(idx) {
+  (idx && idx.series || []).forEach((e) => {
+    const k = "ts_" + String(e.id).replace(/[^a-z0-9]+/gi, "_"); if (TIMED[k]) return;
+    const lv = e.levels || [], sum = e.agg === "sum", money = /usd|dollar|\$/i.test(e.unit || "") || /\(\$\)|dollars|price|value/i.test(e.label);
+    TIMED[k] = { label: e.label, unit: String(e.unit || "").replace(/\s*\(.*$/, "").slice(0, 40), pack: e.id, state: lv.length === 1 && lv[0] === "state", town: lv.includes("town"), county: lv.includes("county"),
+      agg: sum ? "sum" : "median", log: sum, count: sum, money: money && !/index|ratio|%/i.test(e.label), src: e.source };
+    MEASURES[k] = { label: `${e.label}, ${e.first}-${e.last}`, short: e.label, group: tsGroup(e) };
+    MEASURE_VIEW[k] = e.view;
+    if (e.source) S.sources.add(e.source);
+  });
+  const sel = $("measure"); if (sel) { sel.innerHTML = ""; renderMeasureSelect(); }
+}
+function tsPack() { if (!TS.packP) TS.packP = (TS.file ? fetch("basemap/" + TS.file).then((r) => (r.ok ? r.json() : null)) : Promise.resolve(null)).catch(() => null); return TS.packP; }
+// the pack's values as series rows (the shape rowsOf gives), for the level being drawn
+async function packRows(T, lvl) {
+  const pk = await tsPack(), L = pk && pk[T.pack]; if (!L) throw new Error("this series did not load");
+  const out = [], put = (geo_level, D) => { if (!D) return; if (geo_level === "state") D.years.forEach((y, i) => { const v = D.v[i]; if (v != null) out.push({ geo_level, geo_id: "23", date: String(y), value: v }); });
+    else Object.entries(D.g).forEach(([g, arr]) => D.years.forEach((y, i) => { const v = arr[i]; if (v != null) out.push({ geo_level, geo_id: g, date: String(y), value: v }); })); };
+  if (T.state || !L.county) put("state", L.state); else put("county", L.county);
+  if (lvl === "town" && L.town) put("town", L.town);
+  return out;
+}
+// every town's soil detail, offline (owner 2026-11-29: "soil for all places in Maine")
+let soilRepP = null;
+function soilReports() { if (!soilRepP) soilRepP = (SOIL.repFile ? fetch("basemap/" + SOIL.repFile).then((r) => (r.ok ? r.json() : null)) : Promise.resolve(null)).catch(() => null); return soilRepP; }
 async function sampleCall(fn, a) {
   const D = await samplePromise;
   if (!D) throw new NeedsDesktop("No sample data is available and live data is in the live version");
@@ -2679,7 +2827,11 @@ async function sampleCall(fn, a) {
     }
     case "soil_properties": {
       const rs = sampleReports().filter((x) => x.r.soil_properties && (x.town === String(a.where) || (a.where && a.where.center && x.aoi && Math.abs(x.aoi.center[0] - a.where.center[0]) < 1e-4)));
-      const pick = rs.find((x) => x.r.town && x.r.town.geoid === String(a.where)) || rs[0]; if (pick) return pick.r.soil_properties; break;
+      const pick = rs.find((x) => x.r.town && x.r.town.geoid === String(a.where)) || rs[0]; if (pick) return pick.r.soil_properties; // the packed sample reports first (they carry every horizon)
+      const sr = typeof a.where === "string" || typeof a.where === "number" ? await soilReports() : null, tr = sr && sr.towns && sr.towns[String(a.where)];
+      if (tr) return { area_weighted: Object.fromEntries(Object.entries(tr.aw).map(([k, [v, s]]) => [k, typeof v === "number" ? { value: v, coverage: s } : { value: v, share: s }])),
+        map_units: tr.mu.map(([muname, musym, area_share]) => ({ muname, musym, area_share })), fields: sr.fields, sources: sr.sources, aggregation: sr.aggregation, gaps: sr.gaps };
+      break;
     }
     case "wetland_screen": { const c = a.aoi && a.aoi.center; const x = c && sampleReports().find((q) => q.r.wetland_screen && q.aoi && Math.abs(q.aoi.center[0] - c[0]) < 1e-4 && Math.abs(q.aoi.center[1] - c[1]) < 1e-4); if (x) return x.r.wetland_screen; break; }
     case "town_profile": { const tp = Object.values(D.town_profiles || {}).find((x) => String(x.geoid) === String(a.geoid)); if (tp) return tp; break; }
@@ -2764,17 +2916,25 @@ async function startBridge() {
     $("connect").hidden = false; $("connect").disabled = false;
   } finally { S.connecting = false; }
 }
+// owner 2026-11-29: "replace sample data with Data Refreshed with the Date"
+const REFRESH = { dates: [] };
+function refreshNote(d) {
+  if (d) { const s = String(d).slice(0, 10); if (/^\d{4}-\d{2}-\d{2}$/.test(s)) REFRESH.dates.push(s); }
+  const last = REFRESH.dates.sort().slice(-1)[0], el = $("bstat"); if (!last || !el || S.live) return;
+  const when = new Date(last + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  el.textContent = `Data refreshed ${when}`; el.title = `The built-in data was last refreshed ${when}; every number links to its source. Live updates come with the desktop app.`;
+}
 async function initDesktop() {
   let d = null;
   try { d = typeof claude !== "undefined" && claude.use ? await claude.use("desktop") : null; } catch (e) { d = null; }
   S.desktop = d;
   try { if (d && d.app && d.app.dock && d.app.dock.setIcon) await d.app.dock.setIcon(ICON); } catch (e) { log("icon: " + e.message); }
   if (!d || !d.childProcess || !d.fs) {
-    $("bstat").textContent = "Sample data"; $("bstat").title = "Live data is in the live version; the page is showing its packed sample data";
+    $("bstat").textContent = "Built-in data"; $("bstat").title = "Live data is in the live version; the page is showing its built-in data"; refreshNote();
     try { if (d && d.install && (await d.install.state()) === "available") $("install").hidden = false; } catch (e) {}
     return;
   }
-  $("bstat").textContent = "Sample data shown";
+  $("bstat").textContent = "Built-in data"; refreshNote();
   $("connect").hidden = false;
   let granted = false;
   try { granted = (await d.permissions.state("full-access")) === "granted"; } catch (e) {}
@@ -3227,6 +3387,10 @@ async function loadBasemap() {
     }).catch((e) => log(key + ": " + e.message));
   };
   lyrLoad("parks", j.parks, decodePark); lyrLoad("rivers", j.rivers, decodeLine); lyrLoad("trail", j.trail, decodeLine); lyrLoad("ski", j.ski, decodeSki); if (typeof j.contours === "string") { LYR.ctLoad = () => { if (LYR.ctAsked) return; LYR.ctAsked = true; lyrLoad("contours", j.contours, decodeContour); }; if (LYR.on.contours) LYR.ctLoad(); } // fetched on first switch-on: the file is the heaviest layer
+  refreshNote(j.refreshed);
+  if (typeof j.timeseries === "string" && /^[\w.-]+\.json$/.test(j.timeseries)) TS.file = j.timeseries;
+  if (typeof j.timeseries_index === "string" && /^[\w.-]+\.json$/.test(j.timeseries_index)) fetch("basemap/" + j.timeseries_index).then((r) => (r.ok ? r.json() : null)).then((x) => tsRegister(x)).catch((e) => log("series index: " + e.message));
+  if (typeof j.soil_reports === "string" && /^[\w.-]+\.json$/.test(j.soil_reports)) SOIL.repFile = j.soil_reports;
   if (typeof j.soil_towns === "string" && /^[\w.-]+\.json$/.test(j.soil_towns)) fetch("basemap/" + j.soil_towns).then((r) => (r.ok ? r.json() : null)).then(async (w) => {
     if (!w || !w.towns) return; SOIL.towns = w.towns; const u = String(w.source || "").match(/https?:\/\/[^\s,]+/); if (u) S.sources.add(u[0]);
     if (!S.allTownsFC) { try { S.allTownsFC = await api("towns", {}); } catch (e) { log("towns: " + e.message); } }
@@ -4445,10 +4609,13 @@ $("q").addEventListener("keydown", (e) => {
 $("results").addEventListener("keydown", (e) => { const bs = [...$("results").querySelectorAll("button")], i = bs.indexOf(document.activeElement); if (i < 0) return; if (e.key === "ArrowDown") { e.preventDefault(); (bs[i + 1] || bs[i]).focus(); } else if (e.key === "ArrowUp") { e.preventDefault(); (bs[i - 1] || $("q")).focus(); } else if (e.key === "Escape") { $("results").style.display = "none"; $("q").focus(); } });
 
 /* ============ header, tabs, breadcrumb, slider ============ */
+// offline, a view has a Types tab only when its types are packed (owner 2026-11-29: no "is in the live version" dead ends)
+function typesHere() { if (S.live || !S.sample) return true; const fam = FAMILY[S.view]; return Object.keys(S.sample).some((k) => k.startsWith(`archetypes_${fam}_`)); }
 function renderTabs() {
   const focused = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.tab : null;
-  for (const [id, list, key] of [["views", VIEWS, "view"], ["modes", MODES, "mode"]]) {
+  for (let [id, list, key] of [["views", VIEWS, "view"], ["modes", MODES, "mode"]]) {
     const el = $(id); el.querySelectorAll("button").forEach((b) => b.remove());
+    if (key === "mode") { list = list.filter(([k]) => k !== "types" || typesHere()); if (S.mode === "types" && !typesHere()) { S.mode = "overview"; if (S.measure === "type") S.measure = viewFill(S.view); } }
     const pick = (k) => { const was = S[key]; S[key] = k; if (key === "mode" && k === "types") S.measure = "type"; if (key === "mode" && was === "types" && k !== "types") S.measure = viewFill(S.view); if (key === "view" && was !== k && S.measure !== "series") S.measure = S.mode === "types" ? "type" : viewFill(k); S.highlight = null; S.highlightBBox = null; render(); };
     list.forEach(([k, l], i) => {
       const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.id = `tab-${key}-${k}`; b.dataset.tab = `${key}:${k}`;
@@ -4476,16 +4643,30 @@ function renderGoto() {
 }
 // The breadcrumb is the hero's eyebrow: Maine › County › Town, each step a link back up.
 function renderCrumb() {
+  // owner 2026-11-29: "make it easier to maneuver from state, to county to town". The path is the menus:
+  // Maine > [county menu] > [town menu]; each shows where you are and lists that level A to Z.
   const el = $("crumb"); if (!el) return; el.innerHTML = "";
-  const parts = [["Maine", goState]];
-  if (S.county) parts.push([S.county.name, () => { S.town = null; const f = placeFeature(); if (f) fit(featureBBox(f)); render(); }]);
-  if (S.town) parts.push([S.town.name, () => { S.drill = null; render(); }]);
-  parts.forEach(([l, fn], i) => {
-    if (i) { const s = document.createElement("span"); s.textContent = "›"; s.setAttribute("aria-hidden", "true"); el.appendChild(s); }
-    if (i === parts.length - 1 || !fn) { const s = document.createElement("span"); s.className = "cur"; s.textContent = l; s.setAttribute("aria-current", "location"); el.appendChild(s); }
-    else { const b = document.createElement("button"); b.type = "button"; b.textContent = l; b.onclick = fn; el.appendChild(b); }
-  });
+  const byName = (a, b) => String(a.properties.basename || a.properties.name).localeCompare(String(b.properties.basename || b.properties.name));
+  const nm = (f) => String(f.properties.basename || f.properties.name).replace(/ County$/, "");
+  const sep = () => { const s = document.createElement("span"); s.textContent = "›"; s.setAttribute("aria-hidden", "true"); el.appendChild(s); };
+  if (S.county) { const b = document.createElement("button"); b.type = "button"; b.textContent = "Maine"; b.title = "Back to all of Maine (Esc goes up a level)"; b.onclick = goState; el.appendChild(b); }
+  // statewide the card's own title says Maine, so the path is just the county menu
+  const menu = (feats, cur, hint, label, go) => {
+    const sel = document.createElement("select"); sel.className = "goto" + (cur ? " here" : ""); sel.setAttribute("aria-label", label);
+    sel.innerHTML = (cur ? "" : `<option value="">${esc(hint)}</option>`) + feats.slice().sort(byName).map((f) => `<option value="${esc(f.properties.geoid)}"${cur && f.properties.geoid === cur ? " selected" : ""}>${esc(nm(f))}</option>`).join("");
+    sel.onchange = () => { const g = sel.value; if (g && g !== cur) go(g); };
+    el.appendChild(sel);
+  };
+  if (S.countiesFC) { if (S.county) sep(); menu(S.countiesFC.features, S.county && S.county.geoid, "County ▾", "Go to a county", (g) => selectCounty(g)); }
+  if (S.county && S.townsFC) { sep(); menu(S.townsFC.features, S.town && S.town.geoid, "Town ▾", "Go to a town in this county", (g) => selectTown(g, true)); }
 }
+// Esc with nothing open goes up one level: town to county, county to Maine
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || e.defaultPrevented) return;
+  const tg = e.target; if (tg && tg.closest && tg.closest("input,textarea,[contenteditable]")) return;
+  if ((CHIPS.max && !CHIPS.max.hidden && CHIPS.max.isConnected) || !$("xfpanel").hidden || ($("results") && $("results").style.display === "block") || document.querySelector(".badge.open")) return;
+  if (S.town) { S.town = null; S.drill = null; const f = placeFeature(); if (f) fit(featureBBox(f)); render(); } else if (S.county) goState();
+});
 function renderMeasureSelect() {
   const sel = $("measure"); if (sel.options.length) { sel.value = S.measure; return; }
   const groups = new Map(); Object.entries(MEASURES).filter(([, m]) => !m.hidden).forEach(([k, m]) => { if (!groups.has(m.group)) groups.set(m.group, []); groups.get(m.group).push([k, m]); });
@@ -5963,13 +6144,18 @@ function colChart(el, items, opts = {}) {
   ro.observe(el); el._draw();
 }
 function stackBars(el, rows, keys) {
-  el.style.height = rows.length * 52 + 40 + "px";
+  // drawn to its own box at screen size, so the text never scales down (owner: readable for ages 45 to 85)
+  el.style.height = rows.length * 58 + 52 + "px"; el.style.minHeight = rows.length * 46 + 48 + "px";
   el._draw = () => {
-    const W = Math.max(240, el.clientWidth), lw = 92, tw = W - lw - 8;
+    const W = Math.max(260, el.clientWidth), Hb = Math.max(rows.length * 46 + 48, el.clientHeight), lw = 104, tw = W - lw - 10;
+    const rh = (Hb - 48) / rows.length, bh = Math.min(36, Math.max(26, rh - 14));
     let g = "";
-    rows.forEach((r, i) => { const y = i * 52 + 8, tot = keys.reduce((s, k) => s + (num(r[k.k]) || 0), 0) || 1; let x = lw; g += `<text class="bl" x="${lw - 10}" y="${y + 23}" text-anchor="end">${esc(r.label)}</text>`; keys.forEach((k) => { const w = (tw * (num(r[k.k]) || 0)) / tot; if (w > 0) { g += `<rect x="${x}" y="${y + 4}" width="${w}" height="30" style="fill:${k.color}"/>`; if (w > 44) g += `<text x="${x + w / 2}" y="${y + 25}" text-anchor="middle" style="fill:#fff;font-family:var(--f-display);font-weight:700">${esc(fmt(r[k.k], 0))}%</text>`; } x += w; }); });
-    const ly = rows.length * 52 + 30; let lx = lw; keys.forEach((k) => { g += `<rect x="${lx}" y="${ly - 12}" width="14" height="14" rx="3" style="fill:${k.color}"/><text x="${lx + 20}" y="${ly}">${esc(k.label)}</text>`; lx += 22 + k.label.length * 9 + 18; });
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${rows.length * 52 + 40}" role="img" aria-label="Sand, silt and clay by depth">${g}</svg>`;
+    rows.forEach((r, i) => { const y = i * rh + 6, tot = keys.reduce((s, k) => s + (num(r[k.k]) || 0), 0) || 1; let x = lw;
+      g += `<text class="bl" x="${lw - 12}" y="${y + bh / 2 + 6}" text-anchor="end" style="font-size:17px;font-family:var(--f-display);font-weight:700">${esc(r.label)}</text>`;
+      keys.forEach((k) => { const w = (tw * (num(r[k.k]) || 0)) / tot; if (w > 0) { g += `<rect x="${x}" y="${y}" width="${w}" height="${bh}" style="fill:${k.color}"/>`;
+        if (w > 50) g += `<text x="${x + w / 2}" y="${y + bh / 2 + 6}" text-anchor="middle" style="fill:#fff;font-size:17px;font-family:var(--f-display);font-weight:700;paint-order:stroke;stroke:rgb(0 0 0 / .35);stroke-width:3px">${esc(fmt(r[k.k], 0))}%</text>`; } x += w; }); });
+    const ly = Hb - 14; let lx = lw; keys.forEach((k) => { g += `<rect x="${lx}" y="${ly - 15}" width="18" height="18" rx="4" style="fill:${k.color}"/><text x="${lx + 25}" y="${ly}" style="font-size:16px;fill:var(--tx)">${esc(k.label)}</text>`; lx += 25 + k.label.length * 10 + 26; });
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${Hb}" width="${W}" height="${Hb}" role="img" aria-label="Sand, silt and clay by depth">${g}</svg>`;
   };
   ro.observe(el); el._draw();
 }
@@ -6238,7 +6424,7 @@ async function harvestSection(el) {
 async function fieldChooser(el) {
   await section(el, { eyebrow: "Field sheets · soils, groundwater, wetlands", title: "Pick a town to read its ground", icon: "ground" }, async (b) => {
     const acts = S.live ? [] : SAMPLE_PLACES;
-    b.innerHTML = fEmpty("ground", S.live ? "Click a town on the map" : "Raymond and Fryeburg are packed with the offline sample", "Each town gets its soils (texture, pH, water table, ledge, septic rating, mineralogy), its wells and aquifers, and a wetland screening card for a square inside it.", acts);
+    b.innerHTML = fEmpty("ground", S.live ? "Click a town on the map" : "Click any town for its soils", S.live ? "Each town gets its soils (texture, pH, water table, ledge, septic rating, mineralogy), its wells and aquifers, and a wetland screening card for a square inside it." : "Every town's soils are here (texture by depth, pH, water table, drainage, septic rating, the main soil types). Wells, aquifers and wetland screening are packed for Raymond and Fryeburg.", acts);
     bindActs(b, acts);
   });
 }
@@ -6287,8 +6473,12 @@ async function pbBuild() {
       // totals need the raw counts (and the previous census) for every frame
       PB.raw = tab; PB.rawYears = ys;
     } else {
-      const rows = (await rowsOf(T.series)).filter((r) => !T.metric || r.metric === T.metric);
+      const rows = (T.pack ? await packRows(T, lvl) : await rowsOf(T.series)).filter((r) => !T.metric || r.metric === T.metric);
       if (T.state) rows.filter((r) => !r.geo_level || r.geo_level === "state").forEach((r) => { const t = tOf(r), v = num(r.value); if (t == null || v == null) return; if (!vals.has(t)) vals.set(t, new Map([["state", v]])); });
+      else if (T.town && lvl === "town" && rows.some((r) => r.geo_level === "town")) { // the town's own numbers, not its county's
+        rows.forEach((r) => { if (r.geo_level !== "town") return; const t = tOf(r), v = num(r.value), g = String(r.geo_id); if (t == null || v == null || !props.has(g)) return; if (!vals.has(t)) vals.set(t, new Map()); vals.get(t).set(g, v); });
+        PB.cvals = null;
+      }
       else {
         const cm = await countyGeoidByName();
         rows.forEach((r) => { const t = tOf(r), v = num(r.value), g = r.geo_level === "county" && /^23\d{3}$/.test(String(r.geo_id)) ? String(r.geo_id) : cm.get(normCounty(r.region || r.geo_name)); if (t == null || v == null || !g) return; if (!vals.has(t)) vals.set(t, new Map()); const mm = vals.get(t); if (!mm.has(g)) mm.set(g, v); });
@@ -6779,7 +6969,7 @@ const PIN_SVG = '<svg class="cpin" viewBox="0 0 24 24" aria-hidden="true"><path 
 function chipPaint(ch, it) {
   const sm = it.summary(it.avoid || []); it.kvNow = numKey(sm.kv);
   if (sm.empty && sm.take && /desktop|;/.test(sm.take)) sm.take = sm.take.split(/;\s|\.\s|:\s/)[0].replace(/\s+for this (place|town)\b/, "").replace(/ is in the live version.*$/, ": desktop app");
-  if (sm.empty && sm.take) sm.take = sm.take.replace(/^Raymond and Fryeburg are packed with the offline sample$/, "2 sample towns");
+  if (sm.empty && sm.take) sm.take = sm.take.replace(/^Click any town for its soils$/, "Click any town");
   const pick = sm.empty && /pick|click|choose|select/i.test(sm.take || "");
   ch.classList.toggle("empty", !!sm.empty); ch.classList.toggle("pick", pick); ch.classList.toggle("txt", !sm.kv && !sm.empty); ch.classList.toggle("word", !!sm.kv && !/\d/.test(sm.kv));
   const body = sm.empty ? `<span class="cempty">${pick ? PIN_SVG : ""}<span>${esc(sm.take || "Not measured here")}</span></span>`
@@ -6818,9 +7008,10 @@ function chipify(root) {
     return out;
   });
   CHIPS.list = secs.map((sec) => (typeItems.includes(sec) ? typeChip(sec) : mk(sec)));
+  if (!S.live) CHIPS.list = CHIPS.list.filter((it) => { if (it.node && it.node.classList && it.node.classList.contains("unlock")) return true; try { const sm = it.summary([]); return !(sm.empty && /desktop|live version/i.test(sm.take || "")); } catch (e) { return true; } });
   secs.forEach((s) => store.appendChild(s));
   const caps = hero && hero.querySelector(".caps");
-  if (caps) CHIPS.list.unshift({ title: "At a glance", glance: true, watch: caps, clone: () => { const d = document.createElement("div"); d.className = "glance"; d.innerHTML = caps.innerHTML; return d; },
+  if (caps) CHIPS.list.unshift({ title: "At a glance", glance: true, watch: caps, clone: () => { const d = document.createElement("div"); d.className = "glance"; d.innerHTML = caps.innerHTML + mapGlance(); return d; },
     summary: (av) => { const cn = (CHIPS.root && CHIPS.root.querySelector(":scope > .hero .caps")) || caps, cs = [...cn.querySelectorAll(".cap")]; if (!cs.length) return { kv: "", take: "Loading", empty: true }; const ey = (x) => chipText(x.querySelector(".eyebrow")), rankC = (x) => (/this|now|latest|today|current|change|since/i.test(ey(x)) ? 0 : /first|earliest|start|low|on file/i.test(ey(x)) ? 2 : 1), ord = cs.slice().sort((p, q) => rankC(p) - rankC(q)), c = ord.find((x) => !avoided(chipText(x.querySelector("b")), av)) || ord[0];
       const dl = CHIPS.root && CHIPS.root.querySelector(":scope > .hero .chip.delta"), dt = dl ? chipText(dl) : "";
       if (rankC(c) === 0 && dt) return { kv: chipText(c.querySelector("b")), unit: `${ey(c).toLowerCase()} · ${dt}`, take: cs.filter((x) => x !== c && rankC(x) < 2).concat(cs.filter((x) => x !== c && rankC(x) === 2)).map((x) => `${ey(x)} ${chipText(x.querySelector("b"))}`).join(" · "), empty: false }; return { kv: chipText(c.querySelector("b")), unit: `${chipText(c.querySelector(".eyebrow")).toLowerCase()} · ${chipText(c.querySelector("small"))}`.replace(/ · $/, ""), take: cs.filter((x) => x !== c).map((x) => `${chipText(x.querySelector(".eyebrow"))} ${chipText(x.querySelector("b"))}`).join(" · "), empty: false }; },
@@ -6849,6 +7040,31 @@ function chipDedupe(root) {
   const av = [], bt = big ? chipText(big) : ""; if (heroLast.v != null) av.push([heroLast.v, dimOf(bt)]); else { const v = numKey(bt); if (v != null) av.push([v, dimOf(bt)]); }
   CHIPS.list.filter((it) => !it.glance).forEach((it) => { it.avoid = av.slice(); try { const kv = it.summary(it.avoid).kv, v = numKey(kv); if (v != null) av.push([v, dimOf(kv)]); } catch (e) {} });
   CHIPS.list.filter((it) => it.glance).forEach((it) => { it.avoid = av.slice(); });
+}
+// At a glance, opened: the place's own wells, then the map's chosen series or filter (owner 2026-11-29: "fill with stats of
+// the chosen series or filter"). Lowest first (owner's reading rule); names, not codes; nothing invented.
+function mapGlance() {
+  try {
+    const T = TIMED[S.measure], M = MEASURES[S.measure]; if (!T && !(M && M.get)) return "";
+    const feats = layerFeatures(), name = new Map(feats.map((f) => [String(f.properties.geoid), String(f.properties.basename || f.properties.name).replace(/ County$/, "")]));
+    let pairs = [], when = "", f = (v) => compact(v), unit = (M && M.unit) || (T && T.unit) || "";
+    if (T) { if (!pbOn() || !PB.frames.length) return ""; const fr = PB.frames[PB.i], mm = (PB.cvals || PB.vals).get(fr) || new Map(); when = tLab(fr, T.monthly); f = (v) => pbValueFmt(v); unit = T.money || T.div ? "" : T.unit;
+      if (T.state) { const v = mm.get("state"); return v == null ? "" : `<div class="cap gsep"><span class="eyebrow">On the map · ${esc(T.label)}</span><b class="num">${esc(f(v))}</b><small>${esc([unit, "statewide", when].filter(Boolean).join(" · "))}</small></div>`; }
+      const cn = PB.cvals ? new Map((S.countiesFC ? S.countiesFC.features : []).map((x) => [String(x.properties.geoid), String(x.properties.name).replace(/ County$/, "")])) : name;
+      mm.forEach((v, g) => { if (v != null && isFinite(v)) pairs.push([cn.get(g) || g, v, g]); });
+    } else feats.forEach((x) => { const v = M.get(x.properties); if (v != null && isFinite(v)) pairs.push([name.get(String(x.properties.geoid)), v, String(x.properties.geoid)]); });
+    const xf = XF.match && XF.lvl === level() ? XF.match : null, all = pairs.length; if (xf) pairs = pairs.filter((p) => xf.has(p[2]));
+    if (!pairs.length) return "";
+    pairs.sort((a, b) => a[1] - b[1]);
+    const mid = pairs[Math.floor((pairs.length - 1) / 2)], lo = pairs[0], hi = pairs[pairs.length - 1], u = unit ? ` ${unit}` : "";
+    const unitW = level() === "town" ? "towns" : "counties", label = (T && T.label) || (M && (M.short || M.label)) || "";
+    const here = S.town || S.county, hv = here && pairs.find((p) => p[2] === String(here.geoid));
+    const card = (k, v, s) => `<div class="cap"><span class="eyebrow">${esc(k)}</span><b class="num">${esc(v)}</b><small>${esc(s)}</small></div>`;
+    let h = `<div class="glead"><span class="eyebrow">On the map${when ? " · " + esc(when) : ""}</span><b>${esc(label)}</b>${xf ? `<small>filters keep ${fmt(pairs.length)} of ${fmt(all)} ${unitW}</small>` : `<small>${fmt(pairs.length)} ${unitW}</small>`}</div>`;
+    if (hv) h += card(`${hv[0]}`, f(hv[1]) + (u.length < 14 ? u : ""), `rank ${fmt(pairs.indexOf(hv) + 1)} of ${fmt(pairs.length)}, lowest first`);
+    h += card("Lowest", f(lo[1]), lo[0]) + card("Middle", f(mid[1]), mid[0]) + card("Highest", f(hi[1]), hi[0]);
+    return h;
+  } catch (e) { log("glance: " + e.message); return ""; }
 }
 function chipGrid(root, store) {
   const items = CHIPS.list, n = items.length; if (!n) return;
@@ -6908,7 +7124,7 @@ function chipTrim(ch) {
   if (ce && ce.isConnected && ce.clientHeight) {
     if (ce.dataset.full == null) ce.dataset.full = ce.textContent; ce.textContent = ce.dataset.full;
     const over = () => ce.scrollHeight > ce.clientHeight + 1 || ce.scrollWidth > ce.clientWidth + 1;
-    if (over()) { const first = ce.dataset.full.split(/\s+(?:are|is|with|for)\s+|,\s+|:\s+|;\s+|\.\s+/)[0]; ce.textContent = first.split(/\s+/).length >= 2 ? first : "Open to read"; if (over()) ce.textContent = "Open to read"; }
+    if (over()) { const first = ce.dataset.full.split(/\s+(?:are|is|with|for)\s+|,\s+|:\s+|;\s+|\.\s+/)[0]; ce.textContent = first.split(/\s+/).length >= 2 ? first : "Open"; if (over()) ce.textContent = "Open"; }
   }
   const ct = ch && ch.querySelector(".ct"); if (!ct || !ct.isConnected) return;
   if (ct.dataset.full == null) ct.dataset.full = ct.textContent; const full = ct.dataset.full; ct.textContent = full;
@@ -6923,7 +7139,7 @@ function chipOpen(i, focus) {
   const it = CHIPS.list[i], max = CHIPS.max; if (!it || !max) return;
   chipPark();
   const n = CHIPS.list.length, where = placeName();
-  max.innerHTML = `<div class="cmh"><nav aria-label="Breadcrumb"><button type="button" class="cmback" title="Back to all sections (Esc)"><span aria-hidden="true">←</span> All sections</button><span class="sep" aria-hidden="true">›</span><b title="${esc(it.full || it.title)}">${esc(it.title)}</b></nav>` +
+  max.innerHTML = `<div class="cmh"><nav aria-label="Breadcrumb"><button type="button" class="cmback" title="Back to all sections (Esc)"><span aria-hidden="true">←</span> All<span class="cmbl"> sections</span></button><span class="sep" aria-hidden="true">›</span><b title="${esc(it.full || it.title)}">${esc(it.title)}</b></nav>` +
     `<span class="cmpos">${i + 1} of ${n}</span><button type="button" class="cmprev" aria-label="Previous section" title="Previous section (left arrow)">‹</button><button type="button" class="cmnext" aria-label="Next section" title="Next section (right arrow)">›</button><button type="button" class="cmclose" aria-label="Close ${esc(it.title)}" title="Close (Esc)">✕</button></div>` +
     `<div class="cmb"></div>`;
   const body = max.querySelector(".cmb");
