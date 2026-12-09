@@ -1,6 +1,6 @@
 ---
-pagetitle: "Projects, Richard Chute"
-description-meta: "A Broward Airbnb market study, sports leaderboards and pre-registered experiments, and a collector's value guide."
+pagetitle: "Case Studies, Richard Chute"
+description-meta: ""
 toc: false
 page-layout: custom
 body-classes: sv-page
@@ -12,7 +12,7 @@ body-classes: sv-page
   <div class="top">
     <div class="tt">
       <span class="eyebrow">Projects</span>
-      <h1 class="page-title">What I build and measure</h1>
+      <h1 class="page-title">Case Studies</h1>
     </div>
     <ul class="rail" aria-label="On this page" style="grid-column:auto">
       <li>5 projects</li><!-- netflix:count --><li>1 with first results</li><!-- /netflix:count -->
@@ -23,35 +23,35 @@ body-classes: sv-page
     <div class="board one" data-stage="stage-pj" aria-label="Projects, pick one to show it">
       <button class="tile" type="button" data-item="airbnb" aria-pressed="true">
         <span class="mark"><img src="assets/rentals/surface-map.webp" alt=""></span>
-        <span class="tt"><span class="name">Rentals Archetypes, worldwide</span><span class="status live">Live</span></span>
-      </button>
-      <button class="tile" type="button" data-item="maine-atlas" aria-pressed="false">
-        <span class="mark"><img src="assets/maine-atlas/cover.webp" alt=""></span>
-        <span class="tt"><span class="name">Maine Land Atlas</span><span class="status live">Live</span></span>
-      </button>
-      <button class="tile" type="button" data-item="maine-hof" aria-pressed="false">
-        <span class="mark"><img src="assets/maine-hof/cover.webp" alt=""></span>
-        <span class="tt"><span class="name">Maine Running Hall of Fame</span><span class="status live">Live</span></span>
+        <span class="tt"><span class="name">Airbnb Worldwide Market Case Study</span><span class="status live">Live</span></span>
       </button>
       <button class="tile" type="button" data-item="leaders" aria-pressed="false">
         <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/><path d="M19 4l1.2 2.4 2.6.4-1.9 1.8.5 2.6L19 10l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z"/></svg></span>
-        <span class="tt"><span class="name">Sports leaderboards and experiments</span><span class="status live">Live</span></span>
+        <span class="tt"><span class="name">Sports Leaderboards</span><span class="status live">Live</span></span>
       </button>
       <button class="tile" type="button" data-item="hotwheels" aria-pressed="false">
-        <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 15v-3l2-4h9l4 4h3v3z"/><circle cx="7.5" cy="16" r="2"/><circle cx="17" cy="16" r="2"/></svg></span>
-        <span class="tt"><span class="name">Hot Wheels value field guide</span><span class="status live">Live</span></span>
+        <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.5"/></svg></span>
+        <span class="tt"><span class="name">Hot Wheels Value Field Guide</span><span class="status live">Live</span></span>
       </button>
       <button class="tile" type="button" data-item="netflix" aria-pressed="false">
         <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M10 9l4 2-4 2z"/></svg></span>
         <!-- netflix:tile --><span class="tt"><span class="name">Netflix mood tags</span><span class="status live">First results</span></span><!-- /netflix:tile -->
       </button>
+      <button class="tile" type="button" data-item="maine-atlas" aria-pressed="false">
+        <span class="mark"><img src="assets/maine-atlas/cover.webp" alt=""></span>
+        <span class="tt"><span class="name">Maine Atlas</span><span class="status live">Live</span></span>
+      </button>
+      <button class="tile" type="button" data-item="maine-hof" aria-pressed="false">
+        <span class="mark"><img src="assets/maine-hof/cover.webp" alt=""></span>
+        <span class="tt"><span class="name">Maine Running Hall of Fame </span><span class="status live">Live</span></span>
+      </button>
     </div>
 
     <div class="stage" id="stage-pj">
-      <article class="panel rail-top" data-item="airbnb" aria-label="Rentals Archetypes, worldwide">
+      <article class="panel rail-top" data-item="airbnb" aria-label="Airbnb Worldwide Market Case Study">
         <div class="media inlay"><img src="assets/rentals/surface-map.webp" alt="Map of southern Europe with the land coloured in bands by nights booked, green for the busiest markets to red for the quietest, over shaded mountains, each market a named point."></div>
         <div class="info">
-          <div class="head"><h2>Rentals Archetypes, worldwide</h2><span class="status live">Live</span></div>
+          <div class="head"><h2>Airbnb Worldwide Market Case Study</h2><span class="status live">Live</span></div>
           <ul class="stats">
             <li class="stat"><span class="n">1.7M</span><span class="l">listings read and mapped</span></li>
             <li class="stat"><span class="n">124</span><span class="l">markets in 37 countries</span></li>
@@ -64,39 +64,7 @@ body-classes: sv-page
         </div>
       </article>
 
-      <article class="panel rail-top" data-item="maine-atlas" aria-label="Maine Land Atlas">
-        <div class="media inlay"><img src="assets/maine-atlas/cover.webp" alt="Map of Maine on shaded relief, its counties shaded light to dark green by people per square mile, with named rivers, lakes, parks and the Appalachian Trail, beside a panel showing Maine&#x27;s 1,362,359 people in 2020 and a chart back to 1790."></div>
-        <div class="info">
-          <div class="head"><h2>Maine Land Atlas</h2><span class="status live">Live</span></div>
-          <ul class="stats">
-            <li class="stat"><span class="n">1790</span><span class="l">to today, census by census</span></li>
-            <li class="stat"><span class="n">530</span><span class="l">towns, every county</span></li>
-            <li class="stat"><span class="n">60+</span><span class="l">public sources, each cited</span></li>
-          </ul>
-          <div class="foot">
-            <ul class="tray slim" aria-label="Methods"><li>LiDAR</li><li>Mapping</li><li>z-scores</li><li>Clustering</li><li>Projections</li></ul>
-            <div class="btn-row"><button class="btn" type="button" popovertarget="n-maine-atlas">Notes</button><a class="btn primary" href="guides/maine-atlas/index.html">Open the atlas</a></div>
-          </div>
-        </div>
-      </article>
-
-      <article class="panel rail-top" data-item="maine-hof" aria-label="Maine Running Hall of Fame">
-        <div class="media inlay"><img src="assets/maine-hof/cover.webp" alt="Dashboard page for Bob Payne, Class of 1998: his photo carrying the Olympic torch, his crests, his best times on race clocks and his race finishes on plates, each with how many runners he beat."></div>
-        <div class="info">
-          <div class="head"><h2>Maine Running Hall of Fame</h2><span class="status live">Live</span></div>
-          <ul class="stats">
-            <li class="stat"><span class="n">140</span><span class="l">inductees, race by race</span></li>
-            <li class="stat"><span class="n">836K</span><span class="l">finishers read from 1978 to 2015</span></li>
-            <li class="stat"><span class="n">1897</span><span class="l">to 2019 at the Boston Marathon</span></li>
-          </ul>
-          <div class="foot">
-            <ul class="tray slim" aria-label="Methods"><li>PDF parsing</li><li>Record linkage</li><li>Age grading</li><li>Weather joins</li><li>Postgres</li></ul>
-            <div class="btn-row"><button class="btn" type="button" popovertarget="n-maine-hof">Notes</button><a class="btn primary" href="https://plotbot2023.github.io/maine-running-hof/">Open the dashboard</a></div>
-          </div>
-        </div>
-      </article>
-
-      <article class="panel rail-top" data-item="leaders" aria-label="Sports leaderboards and experiments">
+      <article class="panel rail-top" data-item="leaders" aria-label="Sports Leaderboards">
         <div class="media inlay poster scoreline" aria-hidden="true">
           <div class="sl-row"><span class="sl-k">Team A</span><span class="sl-bar"><span style="width:78%"></span></span><span class="sl-chip hot">Elite</span></div>
           <div class="sl-row"><span class="sl-k">Team B</span><span class="sl-bar"><span style="width:56%"></span></span><span class="sl-chip warm">Good</span></div>
@@ -104,30 +72,29 @@ body-classes: sv-page
           <div class="sl-row"><span class="sl-k">Team C</span><span class="sl-bar"><span style="width:24%"></span></span><span class="sl-chip cold">Poor</span></div>
         </div>
         <div class="info">
-          <div class="head"><h2>Sports leaderboards and experiments</h2><span class="status live">Live</span></div>
+          <div class="head"><h2>Sports Leaderboards</h2><span class="status live">Live</span></div>
           <ul class="stats">
-            <li class="stat"><span class="n">11</span><span class="l">sports, each with its own boards</span></li>
-            <li class="stat"><span class="n">5</span><span class="l">boards a sport: basic, advanced, betting, accuracy, results</span></li>
-            <li class="stat"><span class="n">30</span><span class="l">games before a row is ranked</span></li>
+            <li class="stat"><span class="n">11</span><span class="l">Sport Leader Boards</span></li>
+            <li class="stat"><span class="n">5</span><span class="l">Per Sport</span></li>
+            <li class="stat"><span class="n">30</span><span class="l">Game Minimum</span></li>
           </ul>
           <div class="foot">
             <ul class="tray slim" aria-label="Methods"><li>z-scores</li><li>Pre-registration</li><li>Holdout tests</li></ul>
-            <div class="btn-row"><button class="btn" type="button" popovertarget="n-leaders">Leaderboards</button><button class="btn" type="button" popovertarget="n-experiments">Experiments</button><a class="btn primary" href="guides/leaderboards/nfl.html">Open the leaderboards</a></div>
+            <div class="btn-row"><button class="btn" type="button" popovertarget="n-leaders">Leaderboards</button><button class="btn" type="button" popovertarget="n-experiments">Experiments</button><a class="btn primary" href="guides/leaderboards/nfl.html">Open</a></div>
           </div>
         </div>
       </article>
 
-      <article class="panel rail-top" data-item="hotwheels" aria-label="Hot Wheels value field guide">
-        <div class="media inlay poster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 15v-3l2-4h9l4 4h3v3z"/><circle cx="7.5" cy="16" r="2"/><circle cx="17" cy="16" r="2"/></svg></div>
+      <article class="panel rail-top" data-item="hotwheels" aria-label="Hot Wheels Value Field Guide">
+        <div class="media inlay poster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.5"/></svg></div>
         <div class="info">
-          <div class="head"><h2>Hot Wheels value field guide</h2><span class="status live">Live</span></div>
+          <div class="head"><h2>Hot Wheels Value Field Guide</h2><span class="status live">Live</span></div>
           <ul class="stats">
-            <li class="stat"><span class="n">500</span><span class="l">rare pieces on the watch list</span></li>
-            <li class="stat"><span class="n">Every value</span><span class="l">with its source, basis and date</span></li>
+            <li class="stat"><span class="n">500</span><span class="l">Rare Hot Wheels</span></li>
           </ul>
           <div class="foot">
             <ul class="tray slim" aria-label="Methods"><li>Market research</li><li>Pricing</li><li>Reference design</li></ul>
-            <div class="btn-row"><button class="btn" type="button" popovertarget="n-hotwheels">Notes</button><a class="btn primary" href="guides/hot-wheels-field-guide.html">Open the guide</a></div>
+            <div class="btn-row"><button class="btn" type="button" popovertarget="n-hotwheels">Notes</button><a class="btn primary" href="guides/hot-wheels-field-guide.html">Open</a></div>
           </div>
         </div>
       </article>
@@ -147,6 +114,38 @@ body-classes: sv-page
           </div>
         </div>
       </article><!-- /netflix:panel -->
+
+      <article class="panel rail-top" data-item="maine-atlas" aria-label="Maine Atlas">
+        <div class="media inlay"><img src="assets/maine-atlas/cover.webp" alt="Map of Maine on shaded relief, its counties shaded light to dark green by people per square mile, with named rivers, lakes, parks and the Appalachian Trail, beside a panel showing Maine&#x27;s 1,362,359 people in 2020 and a chart back to 1790."></div>
+        <div class="info">
+          <div class="head"><h2>Maine Atlas</h2><span class="status live">Live</span></div>
+          <ul class="stats">
+            <li class="stat"><span class="n">1790</span><span class="l">Earliest Census Sourced</span></li>
+            <li class="stat"><span class="n">530</span><span class="l">Towns</span></li>
+            <li class="stat"><span class="n">60+</span><span class="l">Public Sources, Cited </span></li>
+          </ul>
+          <div class="foot">
+            <ul class="tray slim" aria-label="Methods"><li>LiDAR</li><li>Mapping</li><li>z-scores</li><li>Clustering</li><li>Projections</li></ul>
+            <div class="btn-row"><button class="btn" type="button" popovertarget="n-maine-atlas">Notes</button><a class="btn primary" href="guides/maine-atlas/index.html">Open Atlas</a></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel rail-top" data-item="maine-hof" aria-label="Maine Running Hall of Fame ">
+        <div class="media inlay"><img src="assets/maine-hof/cover.webp" alt="Dashboard page for Bob Payne, Class of 1998: his photo carrying the Olympic torch, his crests, his best times on race clocks and his race finishes on plates, each with how many runners he beat."></div>
+        <div class="info">
+          <div class="head"><h2>Maine Running Hall of Fame </h2><span class="status live">Live</span></div>
+          <ul class="stats">
+            <li class="stat"><span class="n">140</span><span class="l">Inductees</span></li>
+            <li class="stat"><span class="n">836K</span><span class="l">Finishers (1978 to 2015)</span></li>
+            <li class="stat"><span class="n">Boston Marathon Coverage</span><span class="l">1890-2018</span></li>
+          </ul>
+          <div class="foot">
+            <ul class="tray slim" aria-label="Methods"><li>PDF parsing</li><li>Record linkage</li><li>Age grading</li><li>Weather joins</li><li>Postgres</li></ul>
+            <div class="btn-row"><button class="btn" type="button" popovertarget="n-maine-hof">Notes</button><a class="btn primary" href="https://plotbot2023.github.io/maine-running-hof/">Open The Hall</a></div>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </div>
@@ -156,20 +155,6 @@ body-classes: sv-page
   <p>Every listing, host and market in 124 Inside Airbnb markets, sorted into named types by clustering, then mapped: by region, by climate belt, by distance to a shore, an airport and a seaport, and, in Broward County, by which canals reach the open ocean.</p>
   <p>It grew out of the earlier Broward case study, four notebooks that answer what an entire home there earns. That study is still published.</p>
   <div class="btn-row"><a class="btn primary" href="https://plotbot2023.github.io/rentals-archetypes/">Open the project</a><a class="btn" href="airbnb.html">The Broward case study</a><button class="btn" popovertarget="n-airbnb" popovertargetaction="hide">Close</button></div>
-</div>
-<div id="n-maine-atlas" popover class="note">
-  <h3>Maine Land Atlas</h3>
-  <p>A field atlas of Maine, town by town. The map runs on USGS LiDAR relief with lakes, rivers, parks, public lands, the Appalachian Trail and ski areas, and you can play any series through time, from the 1790 census to this year's numbers.</p>
-  <p>Every colour is a z-score in nine fixed steps against the places on screen, light for fewer and dark for more. Towns are typed into archetypes with monikers and badges, populations are projected to 2050 with backtested ranges, and any two measures can be cross-tabbed.</p>
-  <p>It covers population, wildlife harvests and surveys, lobster and other landings, farms and Christmas trees, soils and geology, wetlands, groundwater, weather and real estate. Every series names its source document and table, and nothing is estimated where the record is silent.</p>
-  <p>This copy runs on built-in sample data. The full version runs a local data service that pulls live LiDAR, soils, weather and more for any place in Maine.</p>
-  <div class="btn-row"><a class="btn primary" href="guides/maine-atlas/index.html">Open the atlas</a><button class="btn" popovertarget="n-maine-atlas" popovertargetaction="hide">Close</button></div>
-</div>
-<div id="n-maine-hof" popover class="note">
-  <h3>Maine Running Hall of Fame</h3>
-  <p>Every inductee of the Maine Running Hall of Fame, race by race. The Hall's results books (1999 to 2015) and twenty years of Maine running magazines were read by each word's position on the page, 836,000 finishers in all, and every inductee was matched to their own finishes, with namesakes and misreads checked.</p>
-  <p>Each runner gets race times in three styles, numbers by race type with 2025 road age grades and race miles, a career curve of age grade by age, the weather from their own start to their finish, and a Boston board built from the B.A.A.'s list of every finisher since 1897.</p>
-  <div class="btn-row"><a class="btn primary" href="https://plotbot2023.github.io/maine-running-hof/">Open the dashboard</a><button class="btn" popovertarget="n-maine-hof" popovertargetaction="hide">Close</button></div>
 </div>
 <div id="n-leaders" popover class="note">
   <h3>Leaderboards</h3>
@@ -185,9 +170,23 @@ body-classes: sv-page
   <button class="btn" popovertarget="n-experiments" popovertargetaction="hide">Close</button>
 </div>
 <div id="n-hotwheels" popover class="note">
-  <h3>Hot Wheels value field guide</h3>
+  <h3>Hot Wheels Value Field Guide</h3>
   <p>How to identify, authenticate, grade and price a collectible car, generation by generation. Every feature is drawn and zoomed, the fake and restoration tells are listed, and a ranked watch list covers 500 rare pieces. Every value carries its source, basis and date.</p>
   <div class="btn-row"><a class="btn primary" href="guides/hot-wheels-field-guide.html">Open the guide</a><button class="btn" popovertarget="n-hotwheels" popovertargetaction="hide">Close</button></div>
+</div>
+<div id="n-maine-atlas" popover class="note">
+  <h3>Maine Atlas</h3>
+  <p>A field atlas of Maine, town by town. The map runs on USGS LiDAR relief with lakes, rivers, parks, public lands, the Appalachian Trail and ski areas, and you can play any series through time, from the 1790 census to this year's numbers.</p>
+  <p>Every colour is a z-score in nine fixed steps against the places on screen, light for fewer and dark for more. Towns are typed into archetypes with monikers and badges, populations are projected to 2050 with backtested ranges, and any two measures can be cross-tabbed.</p>
+  <p>It covers population, wildlife harvests and surveys, lobster and other landings, farms and Christmas trees, soils and geology, wetlands, groundwater, weather and real estate. Every series names its source document and table, and nothing is estimated where the record is silent.</p>
+  <p>This copy runs on built-in sample data. The full version runs a local data service that pulls live LiDAR, soils, weather and more for any place in Maine.</p>
+  <div class="btn-row"><a class="btn primary" href="guides/maine-atlas/index.html">Open the atlas</a><button class="btn" popovertarget="n-maine-atlas" popovertargetaction="hide">Close</button></div>
+</div>
+<div id="n-maine-hof" popover class="note">
+  <h3>Maine Running Hall of Fame</h3>
+  <p>Every inductee of the Maine Running Hall of Fame, race by race. The Hall's results books (1999 to 2015) and twenty years of Maine running magazines were read by each word's position on the page, 836,000 finishers in all, and every inductee was matched to their own finishes, with namesakes and misreads checked.</p>
+  <p>Each runner gets race times in three styles, numbers by race type with 2025 road age grades and race miles, a career curve of age grade by age, the weather from their own start to their finish, and a Boston board built from the B.A.A.'s list of every finisher since 1897.</p>
+  <div class="btn-row"><a class="btn primary" href="https://plotbot2023.github.io/maine-running-hof/">Open the dashboard</a><button class="btn" popovertarget="n-maine-hof" popovertargetaction="hide">Close</button></div>
 </div>
 
 <!-- netflix:note --><div id="n-netflix" popover class="note">

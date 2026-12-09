@@ -9,31 +9,22 @@
   "stats": [
     {
       "n": "15",
-      "l": "years running operations"
+      "l": "Years Running Operations"
     },
     {
       "n": "11",
-      "l": "sports on my leaderboards"
+      "l": "Sports Leaderboards"
     },
     {
-      "n": "124",
-      "l": "rental markets mapped"
+      "n": "17 Million",
+      "l": "Airbnb Listings Analyzed"
     }
   ],
   "tools": [
     "Python",
     "PostgreSQL",
-    "SQL",
-    "pandas",
-    "scikit-learn",
     "XGBoost",
-    "CatBoost",
-    "Monte Carlo",
-    "Causal inference",
-    "Docker",
-    "R",
-    "Tableau",
-    "Power BI"
+    "CatBoost"
   ],
   "ways": [
     {

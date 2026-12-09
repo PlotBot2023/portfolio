@@ -12,7 +12,7 @@ body-classes: sv-page
   <div class="top">
     <div class="tt">
       <span class="eyebrow">Resume, Fort Lauderdale, Florida</span>
-      <h1 class="page-title">Operations leader turned data engineer</h1>
+      <h1 class="page-title">Operations leader turned data analyst</h1>
     </div>
     <div class="btn-row">
       <button class="btn" type="button" popovertarget="n-edu">Training</button>
