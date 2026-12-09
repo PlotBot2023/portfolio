@@ -4,8 +4,8 @@
     "description": "Career-changer into data, with fifteen years of operations behind it."
   },
   "eyebrow": "About",
-  "title": "From operations to data",
-  "lede": "Fifteen years running the operations the numbers describe.",
+  "title": "Bringing understanding and informing decisions through analysis....",
+  "lede": "",
   "notes": [
     {
       "id": "career",
@@ -48,15 +48,6 @@
       "hue": "pk",
       "left": "86.7",
       "width": "12.4"
-    },
-    {
-      "name": "The Taverna Collection",
-      "sub": "Sales executive, 2026",
-      "from": "2026-05",
-      "to": "2026-07",
-      "hue": "or",
-      "left": "95.6",
-      "width": "2.4"
     }
   ],
   "results": {
@@ -65,7 +56,7 @@
     "stats": [
       {
         "n": "20%",
-        "l": "less travel time"
+        "l": ""
       },
       {
         "n": "30%",
@@ -82,7 +73,7 @@
     ],
     "note": {
       "title": "Where the results come from",
-      "body": "- **20 percent less travel time**: routing and schedule rules, Blue Turtle Pool Co.\n- **30 percent fewer emergency parts buys**: inventory and seasonal demand forecasts from service logs, Blue Turtle Pool Co.\n- **25 percent fewer stockouts and rush freight**: SKU-level forecasts and automated reorder rules, Pool Pros of Hollywood.\n- **10 percent lower cost of goods**: seasonal buys with volume and early-buy discounts, Pool Pros of Hollywood."
+      "body": ""
     }
   },
   "skills": [
@@ -93,7 +84,6 @@
       "tools": [
         "Python 3.11",
         "PostgreSQL",
-        "Docker",
         "Alembic",
         "pytest"
       ],
@@ -125,9 +115,6 @@
   "seek": {
     "title": "Looking for",
     "items": [
-      "Data analyst",
-      "Analytics engineer",
-      "Data engineer",
       "Remote or South Florida"
     ]
   }

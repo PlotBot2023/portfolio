@@ -12,8 +12,8 @@ body-classes: sv-page
   <div class="left">
     <section class="panel hero-glass brk" aria-labelledby="about-title" style="display:grid;gap:.6rem">
       <span class="eyebrow">About</span>
-      <h1 id="about-title" class="page-title">From operations to data</h1>
-      <p class="lede">Fifteen years running the operations the numbers describe.</p>
+      <h1 id="about-title" class="page-title">Bringing understanding and informing decisions through analysis....</h1>
+      <p class="lede"></p>
       <div class="btn-row"><button class="btn" type="button" popovertarget="n-career">The through-line</button><button class="btn" type="button" popovertarget="n-training">Training</button></div>
     </section>
 
@@ -26,8 +26,6 @@ body-classes: sv-page
         <div class="track" aria-hidden="true"><span class="bar" style="left:41.1%;width:55.9%;background-color:var(--cy)"></span></div>
         <div class="who" role="listitem">Stats Over Fiction<small>Analytics practice, 2025 to now</small></div>
         <div class="track" aria-hidden="true"><span class="bar" style="left:86.7%;width:12.4%;background-color:var(--pk)"></span></div>
-        <div class="who" role="listitem">The Taverna Collection<small>Sales executive, 2026</small></div>
-        <div class="track" aria-hidden="true"><span class="bar" style="left:95.6%;width:2.4%;background-color:var(--or)"></span></div>
         <div class="axis" aria-hidden="true"><span>2012</span><span>2015</span><span>2018</span><span>2021</span><span>2024</span><span>2027</span></div>
       </div>
     </section>
@@ -38,7 +36,7 @@ body-classes: sv-page
     <section class="panel rail-top results" aria-labelledby="results-title" style="display:grid;gap:.7rem">
       <div class="cardhead" style="justify-content:space-between;flex-wrap:wrap"><h2 id="results-title" class="sec-title">Results from the field</h2><button class="btn" type="button" popovertarget="n-results">Where they come from</button></div>
       <ul class="stats">
-        <li class="stat"><span class="n">20%</span><span class="l">less travel time</span></li>
+        <li class="stat"><span class="n">20%</span><span class="l"></span></li>
         <li class="stat"><span class="n">30%</span><span class="l">fewer emergency parts buys</span></li>
         <li class="stat"><span class="n">25%</span><span class="l">fewer stockouts and rush freight</span></li>
         <li class="stat"><span class="n">10%</span><span class="l">lower cost of goods</span></li>
@@ -52,7 +50,7 @@ body-classes: sv-page
           <h2 id="do-pipes" class="sec-title">Pipelines</h2><button class="btn" type="button" popovertarget="n-pipes" style="margin-left:auto" aria-label="Notes on pipelines">Notes</button>
         </div>
         <ul class="tray slim" aria-label="Pipeline tools">
-          <li>Python 3.11</li><li>PostgreSQL</li><li>Docker</li><li>Alembic</li><li>pytest</li>
+          <li>Python 3.11</li><li>PostgreSQL</li><li>Alembic</li><li>pytest</li>
         </ul>
       </section>
       <section class="panel" aria-labelledby="do-model">
@@ -75,7 +73,7 @@ body-classes: sv-page
         </div>
       </div>
       <ul class="tray" aria-label="Roles and places">
-        <li>Data analyst</li><li>Analytics engineer</li><li>Data engineer</li><li>Remote or South Florida</li>
+        <li>Remote or South Florida</li>
       </ul>
     </section>
   </div>
@@ -94,12 +92,7 @@ body-classes: sv-page
 </div>
 <div id="n-results" popover class="note">
   <h3>Where the results come from</h3>
-  <ul>
-    <li><b>20 percent less travel time</b>: routing and schedule rules, Blue Turtle Pool Co.</li>
-    <li><b>30 percent fewer emergency parts buys</b>: inventory and seasonal demand forecasts from service logs, Blue Turtle Pool Co.</li>
-    <li><b>25 percent fewer stockouts and rush freight</b>: SKU-level forecasts and automated reorder rules, Pool Pros of Hollywood.</li>
-    <li><b>10 percent lower cost of goods</b>: seasonal buys with volume and early-buy discounts, Pool Pros of Hollywood.</li>
-  </ul>
+
   <button class="btn" popovertarget="n-results" popovertargetaction="hide">Close</button>
 </div>
 <div id="n-training" popover class="note">
