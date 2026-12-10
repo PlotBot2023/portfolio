@@ -7,6 +7,56 @@
   "title": "Case Studies",
   "projects": [
     {
+      "id": "revenue-lab",
+      "name": "Revenue Lab: Filling a Football Stadium",
+      "status": "Live",
+      "icon": "trend",
+      "picture": {
+        "kind": "image",
+        "src": "assets/revenue-lab/cover.webp",
+        "alt": "Chart of Miami's home crowds from 2002 to 2026, one dot a game, against a dashed line for a full stadium: most seasons sit at or near full, with soft years shaded in 2008 and 2011 to 2013, when crowds fell as low as about 51,000, and 2026 marked as now."
+      },
+      "stats": [
+        {
+          "n": "5,613",
+          "l": "NFL home games, 2003 to 2026"
+        },
+        {
+          "n": "529",
+          "l": "games held out, never fitted"
+        },
+        {
+          "n": "32",
+          "l": "teams compared"
+        }
+      ],
+      "methods_label": "Methods",
+      "methods": [
+        "Forecasting",
+        "Holdout tests",
+        "SQL",
+        "Experiment design"
+      ],
+      "link": {
+        "label": "Open the lab",
+        "href": "guides/revenue-lab/index.html"
+      },
+      "notes": [
+        {
+          "id": "revenue-lab",
+          "button": "Notes",
+          "title": "Revenue Lab",
+          "body": "An independent ticket revenue case study on NFL home games, with Miami's home games as the worked example and the other 31 teams as the comparison set. It is spec work: not made for, with or on behalf of any team or league, and it uses no team's private data.\n\nThree parts:\n- **Game demand.** Forecast seats filled for each home game from what is known before kickoff, scored against a plain baseline on seasons the model never saw.\n- **Season tickets.** How price and seats filled respond to winning, a new stadium and market size, every team and season. Being built.\n- **An offer test.** A renewal offer experiment planned before its data exists, then read out. Its data is simulated and labelled. Being built.\n\nThe link opens a dated snapshot of the lab's pages, refreshed from public attendance data.",
+          "links": [
+            {
+              "label": "Open the lab",
+              "href": "guides/revenue-lab/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "airbnb",
       "name": "Airbnb Worldwide Market Case Study",
       "status": "Live",

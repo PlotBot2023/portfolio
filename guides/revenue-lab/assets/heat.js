@@ -1,0 +1,1 @@
+window.HEAT = {"ramp": ["#E8574F", "#F39B44", "#E9CD6B", "#F7EC94", "#FFFFFF", "#D1F2D3", "#90E199", "#6DC97A", "#389E4C"], "tend": ["#22D3EE", "#67E8F9", "#A5F3FC", "#CFFAFE", "#E5E7EB", "#FCE7F3", "#FBCFE8", "#F9A8D4", "#F472B6"], "cuts": [0.25, 0.75, 1.25, 2.0]};

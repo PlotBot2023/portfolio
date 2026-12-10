@@ -83,11 +83,11 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles.css">
 <meta property="og:title" content="Case Studies, Richard Chute">
-<meta property="og:image" content="https://plotbot2023.github.io/portfolio/assets/maine-atlas/cover.webp">
+<meta property="og:image" content="https://plotbot2023.github.io/portfolio/assets/revenue-lab/cover.webp">
 <meta property="og:site_name" content="Richard Chute">
 <meta property="og:image:alt" content="">
 <meta name="twitter:title" content="Case Studies, Richard Chute">
-<meta name="twitter:image" content="https://plotbot2023.github.io/portfolio/assets/maine-atlas/cover.webp">
+<meta name="twitter:image" content="https://plotbot2023.github.io/portfolio/assets/revenue-lab/cover.webp">
 <meta name="twitter:image:alt" content="">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -153,13 +153,17 @@ ul.task-list li input[type="checkbox"] {
       <h1 class="page-title">Case Studies</h1>
     </div>
     <ul class="rail" aria-label="On this page" style="grid-column:auto">
-      <li>5 projects</li><!-- netflix:count --><li>1 with first results</li><!-- /netflix:count -->
+      <li>6 projects</li><!-- netflix:count --><li>1 with first results</li><!-- /netflix:count -->
     </ul>
   </div>
 
   <div class="bs">
     <div class="board one" data-stage="stage-pj" aria-label="Projects, pick one to show it">
-      <button class="tile" type="button" data-item="airbnb" aria-pressed="true">
+      <button class="tile" type="button" data-item="revenue-lab" aria-pressed="true">
+        <span class="mark"><img src="assets/revenue-lab/cover.webp" alt=""></span>
+        <span class="tt"><span class="name">Revenue Lab: Filling a Football Stadium</span><span class="status live">Live</span></span>
+      </button>
+      <button class="tile" type="button" data-item="airbnb" aria-pressed="false">
         <span class="mark"><img src="assets/rentals/surface-map.webp" alt=""></span>
         <span class="tt"><span class="name">Airbnb Worldwide Market Case Study</span><span class="status live">Live</span></span>
       </button>
@@ -186,6 +190,22 @@ ul.task-list li input[type="checkbox"] {
     </div>
 
     <div class="stage" id="stage-pj">
+      <article class="panel rail-top" data-item="revenue-lab" aria-label="Revenue Lab: Filling a Football Stadium">
+        <div class="media inlay"><img src="assets/revenue-lab/cover.webp" alt="Chart of Miami's home crowds from 2002 to 2026, one dot a game, against a dashed line for a full stadium: most seasons sit at or near full, with soft years shaded in 2008 and 2011 to 2013, when crowds fell as low as about 51,000, and 2026 marked as now."></div>
+        <div class="info">
+          <div class="head"><h2>Revenue Lab: Filling a Football Stadium</h2><span class="status live">Live</span></div>
+          <ul class="stats">
+            <li class="stat"><span class="n">5,613</span><span class="l">NFL home games, 2003 to 2026</span></li>
+            <li class="stat"><span class="n">529</span><span class="l">games held out, never fitted</span></li>
+            <li class="stat"><span class="n">32</span><span class="l">teams compared</span></li>
+          </ul>
+          <div class="foot">
+            <ul class="tray slim" aria-label="Methods"><li>Forecasting</li><li>Holdout tests</li><li>SQL</li><li>Experiment design</li></ul>
+            <div class="btn-row"><button class="btn" type="button" popovertarget="n-revenue-lab">Notes</button><a class="btn primary" href="guides/revenue-lab/index.html">Open the lab</a></div>
+          </div>
+        </div>
+      </article>
+
       <article class="panel rail-top" data-item="airbnb" aria-label="Airbnb Worldwide Market Case Study">
         <div class="media inlay"><img src="assets/rentals/surface-map.webp" alt="Map of southern Europe with the land coloured in bands by nights booked, green for the busiest markets to red for the quietest, over shaded mountains, each market a named point."></div>
         <div class="info">
@@ -288,6 +308,13 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </div>
 
+<div id="n-revenue-lab" popover="" class="note">
+  <h3>Revenue Lab</h3>
+  <p>An independent ticket revenue case study on NFL home games, with Miami's home games as the worked example and the other 31 teams as the comparison set. It is spec work: not made for, with or on behalf of any team or league, and it uses no team's private data.</p>
+  <p>Three parts: - <b>Game demand.</b> Forecast seats filled for each home game from what is known before kickoff, scored against a plain baseline on seasons the model never saw. - <b>Season tickets.</b> How price and seats filled respond to winning, a new stadium and market size, every team and season. Being built. - <b>An offer test.</b> A renewal offer experiment planned before its data exists, then read out. Its data is simulated and labelled. Being built.</p>
+  <p>The link opens a dated snapshot of the lab's pages, refreshed from public attendance data.</p>
+  <div class="btn-row"><a class="btn primary" href="guides/revenue-lab/index.html">Open the lab</a><button class="btn" popovertarget="n-revenue-lab" popovertargetaction="hide">Close</button></div>
+</div>
 <div id="n-airbnb" popover="" class="note">
   <h3>Rentals Archetypes, worldwide</h3>
   <p>Every listing, host and market in 124 Inside Airbnb markets, sorted into named types by clustering, then mapped: by region, by climate belt, by distance to a shore, an airport and a seaport, and, in Broward County, by which canals reach the open ocean.</p>
