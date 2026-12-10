@@ -50,6 +50,8 @@ OWNED = [
      "why": "A dated snapshot of the live leaderboards, built from the same code that runs them."},
     {"name": "Hot Wheels guide", "page": "guides/hot-wheels-field-guide.html", "by": "tools/hotwheels_guide.py",
      "why": "Copied in whole from the Collectibles project, where the guide is written."},
+    {"name": "Revenue lab", "page": "guides/revenue-lab/index.html", "by": "tools/revenue_lab_snapshot.py",
+     "why": "A dated snapshot of the lab's published pages, copied from the revenue-lab repository."},
     {"name": "Netflix mood tags", "page": "projects.html", "by": "tools/netflix_build.py",
      "why": "Its tile, panel and note on the Projects page are written from the mood-tag results each time they are rebuilt."},
     {"name": "Notebooks", "page": "notebooks/broward-market-analysis.html", "by": "the notebooks themselves",
